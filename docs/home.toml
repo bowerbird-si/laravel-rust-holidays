@@ -1,0 +1,74 @@
+tagline = "Rust port of azuyalabs/yasumi: public holidays, movable feasts, filters, and working-day calculations."
+lead = "Calculates public holidays for all 160 country and sub-region providers from azuyalabs/yasumi 2.13.0 using DST-free civil dates, bundled translations across 745 locales, composable filters, working-day traversal, Laravel validation rules, and Oxblade helpers. Verified against 268 PHP 8.5 fixtures."
+install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-holidays laravel-rust-holidays"
+
+[[feature]]
+title = "All 160 Yasumi providers"
+text = "Covers all 51 countries and 108 sub-regions from azuyalabs/yasumi 2.13.0, including Belgium, Germany, Switzerland, Spain, Australia, Canada, the UK, and the USA."
+
+[[feature]]
+title = "DST-free civil date arithmetic"
+text = "Uses jiff::civil::Date for every holiday and working-day calculation, avoiding midnight daylight-saving shifts across leap years and century boundaries."
+
+[[feature]]
+title = "Movable feasts and lunar tables"
+text = "Computes Western and Orthodox Easter across years 1000 to 9999, Japanese equinoxes for 1900 to 2150, South Korean KASI lunar dates, and New Zealand Matariki dates."
+
+[[feature]]
+title = "Composable holiday filters"
+text = "Filters calendars by Official, Observance, Season, Bank, Other, Between, and On rules while deduplicating substitute holidays in count()."
+
+[[feature]]
+title = "Laravel config, rules, and Blade helpers"
+text = "Ships HolidaysConfig, HolidaysServiceProvider, the Holidays service, WorkingDay, NotHoliday, and HolidayDate rules, plus optional Oxblade template helpers."
+
+[[feature]]
+title = "Framework-free core crate"
+text = "Use laravel-rust-holidays-core directly in any Rust CLI, batch worker, or library without pulling in Laravel for Rust."
+
+[[example]]
+title = "Query a country calendar"
+text = "Create a provider by ISO 3166-2 code or name, filter official holidays, and format localized names."
+lang = "rust"
+code = """
+use laravel_rust_holidays::{HolidaysError, Yasumi};
+
+fn list_belgian_holidays() -> Result<(), HolidaysError> {
+    let belgium = Yasumi::create_by_iso3166_2("BE", 2026, Some("nl_BE"))?;
+    for holiday in belgium.official().iter() {
+        println!("{} — {}", holiday, holiday.name());
+    }
+    Ok(())
+}
+"""
+
+[[example]]
+title = "Validate working days in Laravel"
+text = "Attach WorkingDay or NotHoliday to a YYYY-MM-DD field in a Laravel for Rust rule set."
+lang = "rust"
+code = """
+use laravel::validation::{Rule, Rules};
+use laravel_rust_holidays::{NotHoliday, WorkingDay};
+
+fn booking_rules() -> Rules {
+    Rules::new()
+        .field("delivery_date", [Rule::required(), WorkingDay::new().provider("BE").into()])
+        .field("event_date", [Rule::required(), NotHoliday::new().provider("BE").into()])
+}
+"""
+
+[[example]]
+title = "Compute next working days"
+text = "Traverse weekends and holidays across year boundaries with the configured Holidays service."
+lang = "rust"
+code = """
+use laravel_rust_holidays::jiff::civil::date;
+use laravel_rust_holidays::{Holidays, HolidaysError};
+
+fn next_business_day() -> Result<(), HolidaysError> {
+    let holidays = Holidays::new("BE", "fr_BE")?;
+    let next = holidays.next_working_day(date(2026, 7, 20), 1)?;
+    assert_eq!(next, date(2026, 7, 22));
+    Ok(())
+}
+"""

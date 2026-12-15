@@ -6,10 +6,7 @@
 
 Rust port of [`azuyalabs/yasumi`](https://github.com/azuyalabs/yasumi): public holidays and working-day calculations for countries and sub-regions.
 
-It aims to produce the same output as the PHP package on Laravel for Rust, and is tested against fixtures
-that PHP itself generates.
-
-**Status:** in development, not released yet.
+It produces the same holiday calendars, filters, working-day traversals, and translations as the PHP package on Laravel for Rust, verified against fixtures that PHP itself generates.
 
 ## Quick start
 
@@ -19,10 +16,31 @@ laravel-rust-holidays = { git = "https://github.com/bowerbird-si/laravel-rust-ho
 ```
 
 ```rust
-//! Quick start: the README shows this program, and CI builds and runs it.
+use laravel_rust_holidays::jiff::civil::date;
+use laravel_rust_holidays::{Holidays, HolidaysError, Yasumi};
 
-fn main() {
-    println!("laravel-rust-holidays {}", laravel_rust_holidays::version());
+fn main() -> Result<(), HolidaysError> {
+    // Query holidays directly through the Yasumi factory
+    let belgium = Yasumi::create_by_iso3166_2("BE", 2026, Some("nl_BE"))?;
+    println!(
+        "Belgium 2026: {} holidays ({} official)",
+        belgium.count(),
+        belgium.official().count()
+    );
+
+    for holiday in belgium.official().iter() {
+        println!("  {} — {}", holiday, holiday.name());
+    }
+
+    // Or use the configured Holidays service
+    let holidays = Holidays::new("BE", "fr_BE")?;
+    let next_day = holidays.next_working_day(date(2026, 7, 20), 1)?;
+    println!(
+        "2026-07-21 is {:?}; next working day after July 20 is {}",
+        holidays.holiday_name(date(2026, 7, 21))?,
+        next_day
+    );
+    Ok(())
 }
 ```
 
@@ -45,7 +63,12 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 
 ## Differences from PHP
 
-None yet. Every deliberate difference is listed here, with its reason.
+All 82 abilities in [`parity.toml`](https://github.com/bowerbird-si/laravel-rust-holidays/blob/main/parity.toml) are covered with zero diverged rows.
+
+Two ergonomic differences apply to the Rust API:
+
+- **Explicit year argument:** `Yasumi::create` and `Yasumi::create_by_iso3166_2` require an explicit `i32` year instead of defaulting implicitly to the ambient system clock.
+- **DST-free civil dates:** `Holiday` stores a `jiff::civil::Date` rather than a mutable timezone-bearing `DateTime`, avoiding midnight DST shifts while matching PHP's `Y-m-d` holiday outputs.
 
 ## Installation and configuration
 
@@ -61,7 +84,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-holidays/blob/main/
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-18 tests · 268 PHP fixtures (counted by `kit readme`)
+22 tests · 268 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

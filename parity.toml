@@ -23,7 +23,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 268
+count = 269
 source = "self"
 
 [parity]
@@ -32,7 +32,7 @@ verified = 2026-12-15
 
 [[ability]]
 id = "factory.create"
-upstream = "Yasumi::create($class, $year = null, $locale = 'en_US')"
+upstream = "Yasumi::create($class, $year, $locale = 'en_US')"
 status = "covered"
 core = true
 tests = [
@@ -45,7 +45,7 @@ tests = [
 
 [[ability]]
 id = "factory.create_by_iso3166_2"
-upstream = "Yasumi::createByISO3166_2($isoCode, $year = null, $locale = 'en_US')"
+upstream = "Yasumi::createByISO3166_2($isoCode, $year, $locale = 'en_US')"
 status = "covered"
 core = true
 tests = [
@@ -53,6 +53,26 @@ tests = [
   "conformance/fixtures/factory.json#factory-create-iso-be",
   "conformance/fixtures/factory.json#factory-create-iso-au-tas-nw-ch",
   "conformance/fixtures/factory.json#factory-create-iso-us-nyse",
+]
+
+[[ability]]
+id = "factory.default_year"
+upstream = "Yasumi::create($class, null) / createByISO3166_2($iso, null) defaulting $year to date('Y')"
+status = "diverged"
+core = false
+reason = "Rust requires an explicit i32 year parameter instead of reading the ambient system clock implicitly."
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::factory_and_errors_match_php_fixtures",
+]
+
+[[ability]]
+id = "factory.custom_provider"
+upstream = "Yasumi::create($fqcn) dynamically loading user-defined PHP ProviderInterface classes"
+status = "diverged"
+core = false
+reason = "Rust has no runtime FQCN class loader; Yasumi::create loads the 160 built-in providers and callers customize calendars with HolidayCalendar::add_holiday and remove_holiday."
+tests = [
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::diverged_custom_provider_and_serialization_contract",
 ]
 
 [[ability]]
@@ -186,6 +206,26 @@ tests = [
 ]
 
 [[ability]]
+id = "holiday.json_serialize"
+upstream = "Holiday::jsonSerialize() serializing PHP DateTime internals"
+status = "diverged"
+core = false
+reason = "With the optional serde feature enabled, Holiday serializes typed Rust fields (key, civil date, holiday_type, translations) instead of PHP DateTime object internals."
+tests = [
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::diverged_custom_provider_and_serialization_contract",
+]
+
+[[ability]]
+id = "holiday.translations_load_dir"
+upstream = "Translations::loadTranslations($directoryPath) requiring PHP files from disk"
+status = "diverged"
+core = false
+reason = "All 97 bundled translation tables are compiled into static Rust data via Translations::global(); add custom translations programmatically with Translations::add_translation."
+tests = [
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::belgium_exactness_across_locales_and_filters",
+]
+
+[[ability]]
 id = "provider.get_holidays"
 upstream = "getHolidays(), getHoliday($key), getHolidayNames(), getHolidayDates(), chronological sort"
 status = "covered"
@@ -294,8 +334,8 @@ status = "covered"
 core = true
 tests = [
   "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
-  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::dst_free_civil_dates_and_dst_helpers",
-  "conformance/fixtures/filters-and-methods.json#filter-be-2026",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::seasonal_filter_keeps_season_and_excludes_official",
+  "conformance/fixtures/filters-and-methods.json#filter-seasonal-synthetic-2026",
 ]
 
 [[ability]]

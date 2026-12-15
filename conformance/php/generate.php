@@ -586,6 +586,27 @@ $filterAndMethodCases[] = [
     'holiday_dates' => $beMut->getHolidayDates(),
 ];
 
+// Synthetic seasonal filter positive case: add summerTime & winterTime (TYPE_SEASON) onto Belgium 2026
+$beSeasonal = Yasumi::create('Belgium', 2026, 'en_US');
+$summerHoliday = new Holiday('summerTime', [], new DateTimeImmutable('2026-03-29'), 'en_US', Holiday::TYPE_SEASON);
+$winterHoliday = new Holiday('winterTime', [], new DateTimeImmutable('2026-10-25'), 'en_US', Holiday::TYPE_SEASON);
+$beSeasonal->addHoliday($summerHoliday);
+$beSeasonal->addHoliday($winterHoliday);
+$seasonalPos = new SeasonalHolidaysFilter($beSeasonal->getIterator());
+$officialExcl = new OfficialHolidaysFilter($beSeasonal->getIterator());
+$filterAndMethodCases[] = [
+    'id' => 'filter-seasonal-synthetic-2026',
+    'kind' => 'seasonal_positive',
+    'provider' => 'Belgium',
+    'year' => 2026,
+    'added_seasonal' => [
+        ['key' => 'summerTime', 'date' => '2026-03-29'],
+        ['key' => 'winterTime', 'date' => '2026-10-25'],
+    ],
+    'seasonal' => ['count' => count($seasonalPos), 'holidays' => serializeHolidays($seasonalPos)],
+    'official_count' => count($officialExcl),
+];
+
 writeJson($fixturesDir . '/filters-and-methods.json', ['cases' => $filterAndMethodCases]);
 
 // ---------------------------------------------------------------------------
@@ -639,6 +660,14 @@ $customSub = new SubstituteHoliday(
 );
 $customSub->mergeGlobalTranslations($globalTrans);
 
+$customSubFr = new SubstituteHoliday(
+    new Holiday('customBase', ['en' => 'Base Day', 'fr' => 'Jour de Base'], new DateTimeImmutable('2026-08-01'), 'fr_FR'),
+    ['en' => 'Custom Observed', 'fr' => 'Observé personnalisé'],
+    new DateTimeImmutable('2026-08-03'),
+    'fr_FR'
+);
+$customSubFr->mergeGlobalTranslations($globalTrans);
+
 $translationCases[] = [
     'id' => 'translations-fallback-resolution',
     'kind' => 'fallback_resolution',
@@ -653,6 +682,8 @@ $translationCases[] = [
     'us_sub_unknown_explicit' => $usSub?->getName(['zz']),
     'custom_sub_override_en' => $customSub->getName(),
     'custom_sub_override_fr' => $customSub->getName(['fr']),
+    'custom_sub_fr_default' => $customSubFr->getName(),
+    'custom_sub_fr_empty_array' => $customSubFr->getName([]),
 ];
 
 writeJson($fixturesDir . '/translations.json', ['cases' => $translationCases]);

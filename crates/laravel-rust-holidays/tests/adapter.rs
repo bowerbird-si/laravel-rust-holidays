@@ -190,4 +190,69 @@ fn oxblade_helpers_render_in_blade_templates() {
         )
         .expect("Blade renders cleanly");
     assert_eq!(rendered, "Nationale feestdag|Fête nationale|true|false|true");
+
+    // Cross-year USA Dec 31 observed New Year in Oxblade helpers
+    let us_env = blade::register(
+        Environment::builder(MemoryLoader::new()),
+        Holidays::new("US", "en_US").expect("US"),
+    )
+    .build();
+    let us_rendered = us_env
+        .render_str(
+            "{{ is_holiday('2021-12-31') }}|{{ is_working_day('2021-12-31') }}|{{ holiday_name('2021-12-31') }}",
+            Default::default(),
+        )
+        .expect("US Blade renders cleanly");
+    assert_eq!(us_rendered, "true|false|New Year’s Day observed");
+}
+
+#[tokio::test]
+async fn usa_dec31_observed_new_year_across_service_rules_and_helpers() {
+    let us = Holidays::new("US", "en_US").expect("US");
+    let dec31 = date(2021, 12, 31);
+
+    assert!(us.is_holiday(dec31).expect("is_holiday"));
+    assert!(us.is_holiday_in("US", dec31).expect("is_holiday_in"));
+    assert!(!us.is_working_day(dec31).expect("not working"));
+    assert!(!us.is_working_day_in("USA", dec31).expect("not working_in"));
+    assert_eq!(
+        us.holiday_name(dec31).expect("name"),
+        Some("New Year’s Day observed".to_string())
+    );
+    assert_eq!(us.holidays_on(dec31).expect("on").count(), 1);
+
+    // Range ending on 2021-12-31 includes the observed holiday from the 2022 calendar.
+    let range = us
+        .holidays_between(date(2021, 12, 24), dec31, true)
+        .expect("range");
+    let keys: Vec<&str> = range.iter().map(|h| h.key()).collect();
+    assert!(keys.contains(&"substituteHoliday:newYearsDay"));
+
+    // Working-day traversal skips 2021-12-31 (observed New Year) and weekend 2022-01-01/02 -> 2022-01-03.
+    assert_eq!(
+        us.next_working_day(date(2021, 12, 30), 1).expect("next"),
+        date(2022, 1, 3)
+    );
+    assert_eq!(
+        us.prev_working_day(date(2022, 1, 3), 1).expect("prev"),
+        date(2021, 12, 30)
+    );
+
+    // Free helpers also recognize 2021-12-31.
+    assert!(helpers::is_holiday("US", dec31).expect("helper holiday"));
+    assert!(!helpers::is_working_day("US", dec31).expect("helper working"));
+    assert_eq!(
+        helpers::holiday_name("US", dec31, None).expect("helper name"),
+        Some("New Year’s Day observed".to_string())
+    );
+
+    // All three validation rules classify 2021-12-31 consistently as a holiday / non-working day.
+    let wd_rules = Rules::new().field("d", [Rule::required(), WorkingDay::new().provider("US").into()]);
+    let nh_rules = Rules::new().field("d", [Rule::required(), NotHoliday::new().provider("US").into()]);
+    let hd_rules = Rules::new().field("d", [Rule::required(), HolidayDate::new().provider("US").into()]);
+    let dec31_in = Map::from_iter([("d".into(), json!("2021-12-31"))]);
+
+    assert!(wd_rules.validate(&dec31_in).await.is_err());
+    assert!(nh_rules.validate(&dec31_in).await.is_err());
+    assert!(hd_rules.validate(&dec31_in).await.is_ok());
 }

@@ -2553,6 +2553,40 @@
                 "armisticeDay": "2026-11-11",
                 "christmasDay": "2026-12-25"
             }
+        },
+        {
+            "id": "filter-seasonal-synthetic-2026",
+            "kind": "seasonal_positive",
+            "provider": "Belgium",
+            "year": 2026,
+            "added_seasonal": [
+                {
+                    "key": "summerTime",
+                    "date": "2026-03-29"
+                },
+                {
+                    "key": "winterTime",
+                    "date": "2026-10-25"
+                }
+            ],
+            "seasonal": {
+                "count": 2,
+                "holidays": [
+                    [
+                        "summerTime",
+                        "2026-03-29",
+                        "season",
+                        null
+                    ],
+                    [
+                        "winterTime",
+                        "2026-10-25",
+                        "season",
+                        null
+                    ]
+                ]
+            },
+            "official_count": 10
         }
     ]
 }

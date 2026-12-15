@@ -6,7 +6,7 @@ End-to-end recipes for delivery scheduling, multi-year holiday calendars, Belgia
 
 **Goal:** Compute a due date N working days from a start date, skipping both weekends and official or substitute holidays across a year boundary.
 
-**Setup:** Depends only on `laravel-rust-holidays` (or `laravel-rust-holidays-core`).
+**Setup:** Use `laravel-rust-holidays` for the `Holidays` service (or call `Yasumi::next_working_day` directly from `laravel-rust-holidays-core`).
 
 ```rust
 use laravel_rust_holidays::jiff::civil::{Date, date};
@@ -94,7 +94,7 @@ async fn validate_delivery() -> laravel::Result<()> {
 }
 ```
 
-**How it works and pitfalls:** `WorkingDay` rejects any date that is not an exact `YYYY-MM-DD` string. Pair it with `Rule::required()` when the field is mandatory; otherwise empty or `null` values pass validation.
+**How it works and pitfalls:** `WorkingDay` parses `YYYY-MM-DD` strings (trimming surrounding whitespace) and rejects any other format or invalid calendar date. Pair it with `Rule::required()` when the field is mandatory; otherwise empty or `null` values pass validation.
 
 ## Render localized holiday banners in Oxblade
 

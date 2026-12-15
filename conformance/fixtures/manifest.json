@@ -8,10 +8,10 @@
     "files": {
         "calendar.json": 19,
         "factory.json": 24,
-        "filters-and-methods.json": 29,
+        "filters-and-methods.json": 30,
         "providers-full-range.json": 22,
         "providers-grid.json": 160,
         "translations.json": 14
     },
-    "total_cases": 268
+    "total_cases": 269
 }

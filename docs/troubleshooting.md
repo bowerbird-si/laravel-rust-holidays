@@ -28,9 +28,9 @@ Diagnose common errors returned by `laravel-rust-holidays`, locale fallback surp
 
 ## Why does `USA` 2022 contain a date in 2021?
 
-- **Symptom:** `Yasumi::create("USA", 2022, None)` contains `substituteHoliday:newYearsDay` dated `2021-12-31`.
-- **Cause:** When January 1 falls on a Saturday, US federal law observes New Year's Day on the preceding Friday (December 31). Yasumi attaches that substitute holiday to the year of the holiday being observed (`2022`).
-- **Fix:** When querying across December/January with `Holidays`, use `Holidays::holidays_between` across both years to include all holidays in the window.
+- **Symptom:** `Yasumi::create("USA", 2022, None)` contains `substituteHoliday:newYearsDay` dated `2021-12-31`, while `Yasumi::create("USA", 2021, None)` does not.
+- **Cause:** When January 1 falls on a Saturday, US federal law observes New Year's Day on the preceding Friday (December 31). Yasumi attaches that substitute holiday to the year being observed (`2022`). Core `Yasumi::next_working_day` and `prev_working_day` match upstream `azuyalabs/yasumi` 2.13.0 ([azuyalabs/yasumi#444](https://github.com/azuyalabs/yasumi/issues/444)) by inspecting only the stepped date's own calendar year.
+- **Fix:** Use the Laravel adapter's `Holidays` service, validation rules (`WorkingDay`, `NotHoliday`, `HolidayDate`), free helpers, or Oxblade helpers, which automatically check `year + 1` on December 31 for point queries, range queries, and working-day traversal.
 
 ## Why is `calendar.len()` larger than `calendar.count()`?
 

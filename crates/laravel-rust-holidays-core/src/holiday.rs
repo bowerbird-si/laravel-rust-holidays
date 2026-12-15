@@ -303,7 +303,11 @@ impl Holiday {
     /// Returns the localized name by searching `locales` in order (expanding parent locales such
     /// as `ca_ES_VALENCIA -> ca_ES -> ca`).
     ///
-    /// Passing an empty slice behaves identically to [`Self::name`] (matching PHP's `getName([])`).
+    /// For a regular holiday, passing an empty slice falls back to the display locale, `en_US`,
+    /// `en`, and `_key` (matching PHP `Holiday::getName([])`). For a substitute holiday, passing an
+    /// explicit empty slice matches PHP `SubstituteHoliday::getName([])`, which searches `en_US`,
+    /// `en`, and `_key` on explicit override names before falling back to the display locale's
+    /// substitute pattern.
     ///
     /// PHP equivalent: `Holiday::getName($locales)` / `SubstituteHoliday::getName($locales)`.
     ///
@@ -312,11 +316,7 @@ impl Holiday {
     /// For a regular holiday, returns [`HolidaysError::MissingTranslation`] when none of the
     /// expanded locales have a translation and `_key` is not in `locales`.
     pub fn name_in(&self, locales: &[&str]) -> Result<String, HolidaysError> {
-        if locales.is_empty() {
-            self.resolve_name(None)
-        } else {
-            self.resolve_name(Some(locales))
-        }
+        self.resolve_name(Some(locales))
     }
 
     fn resolve_name(&self, locales: Option<&[&str]>) -> Result<String, HolidaysError> {

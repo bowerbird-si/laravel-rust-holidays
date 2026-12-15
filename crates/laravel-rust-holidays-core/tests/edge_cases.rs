@@ -190,9 +190,15 @@ fn year_bounds_and_boundary_traversal() {
         Err(HolidaysError::InvalidYear { year: 10000, .. })
     ));
 
-    // Working-day traversal crossing 9999-12-31 or 1000-01-01 returns InvalidYear/InvalidArgument cleanly (never panics).
-    assert!(Yasumi::next_working_day("Belgium", d("9999-12-31"), 1).is_err());
-    assert!(Yasumi::prev_working_day("Belgium", d("1000-01-01"), 1).is_err());
+    // Working-day traversal crossing 9999-12-31 or 1000-01-01 returns InvalidYear matching PHP.
+    assert!(matches!(
+        Yasumi::next_working_day("Belgium", d("9999-12-31"), 1),
+        Err(HolidaysError::InvalidYear { year: 10000, .. })
+    ));
+    assert!(matches!(
+        Yasumi::prev_working_day("Belgium", d("1000-01-01"), 1),
+        Err(HolidaysError::InvalidYear { year: 999, .. })
+    ));
 
     // Julian/Gregorian Easter transition at 1752 -> 1753 and Orthodox Easter century shift 2099 -> 2100.
     assert_eq!(calculate_easter(1752).expect("1752"), d("1752-03-29"));
@@ -239,4 +245,53 @@ fn belgium_exactness_across_locales_and_filters() {
         tr.add_translation("custom", "not_a_locale", "X"),
         Err(HolidaysError::UnknownLocale { .. })
     ));
+}
+
+#[test]
+fn seasonal_filter_keeps_season_and_excludes_official() {
+    let mut cal = Yasumi::create("Belgium", 2026, None).expect("Belgium 2026");
+    let st = summer_time(2026, "Europe/Brussels", "en_US", None)
+        .expect("summer_time")
+        .expect("has DST");
+    let wt = winter_time(2026, "Europe/Brussels", "en_US", None)
+        .expect("winter_time")
+        .expect("has DST");
+    cal.add_holiday(st);
+    cal.add_holiday(wt);
+
+    let seasonal = cal.seasonal();
+    assert_eq!(seasonal.count(), 2);
+    let keys: Vec<&str> = seasonal.iter().map(Holiday::key).collect();
+    assert_eq!(keys, vec!["summerTime", "winterTime"]);
+    assert!(seasonal.iter().all(|h| h.holiday_type() == HolidayType::Season));
+    assert_eq!(cal.official().count(), 10);
+}
+
+#[test]
+fn diverged_custom_provider_and_serialization_contract() {
+    // Custom PHP FQCNs are not dynamically loaded; callers mutate calendars via add_holiday / remove_holiday.
+    assert!(matches!(
+        Yasumi::create("App\\Holidays\\CustomProvider", 2026, None),
+        Err(HolidaysError::ProviderNotFound { .. })
+    ));
+    let mut cal = Yasumi::create("Belgium", 2026, None).expect("Belgium");
+    let custom = Holiday::new(
+        "companyHoliday",
+        BTreeMap::from([("en".to_string(), "Company Holiday".to_string())]),
+        d("2026-06-15"),
+        DEFAULT_LOCALE,
+        HolidayType::Other,
+    )
+    .expect("custom");
+    cal.add_holiday(custom);
+    assert!(cal.holiday("companyHoliday").is_some());
+
+    #[cfg(feature = "serde")]
+    {
+        let h = cal.holiday("nationalDay").expect("nationalDay");
+        let val = serde_json::to_value(h).expect("serialize holiday");
+        assert_eq!(val["key"], "nationalDay");
+        assert_eq!(val["date"], "2026-07-21");
+        assert_eq!(val["holiday_type"], "official");
+    }
 }

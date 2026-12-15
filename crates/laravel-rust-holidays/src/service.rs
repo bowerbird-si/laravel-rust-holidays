@@ -1,8 +1,12 @@
 //! Facade-style holiday service configured with a default country/sub-region and locale.
 
+use std::collections::BTreeSet;
+
 use jiff::civil::Date;
+use laravel_rust_holidays_core::calendar::add_days;
 use laravel_rust_holidays_core::{
-    Holiday, HolidayCalendar, HolidayList, HolidaysError, Yasumi, validate_locale,
+    Holiday, HolidayCalendar, HolidayList, HolidaysError, YEAR_LOWER_BOUND, YEAR_UPPER_BOUND, Yasumi,
+    validate_locale,
 };
 
 use crate::config::HolidaysConfig;
@@ -43,7 +47,9 @@ pub fn resolve_provider_name(provider_or_iso: &str) -> Result<String, HolidaysEr
 /// Facade-style holiday service bound to a default country/sub-region provider and locale.
 ///
 /// Accepts either canonical Yasumi provider names (`"Belgium"`, `"Germany/Bavaria"`) or
-/// ISO 3166-2 codes (`"BE"`, `"DE-BY"`).
+/// ISO 3166-2 codes (`"BE"`, `"DE-BY"`). Point and range queries automatically check `year + 1`
+/// on December 31 so cross-year substitute holidays (such as USA's observed New Year's Day on
+/// December 31 when January 1 falls on Saturday) are never missed.
 ///
 /// ```
 /// use laravel_rust_holidays::{Holidays, jiff::civil::date};
@@ -130,24 +136,58 @@ impl Holidays {
         Yasumi::create(&provider, year, Some(locale))
     }
 
-    /// Returns `true` if `date` is a holiday for this service's default provider.
+    /// Returns all holidays falling on `date` for `provider_or_iso` and optional `locale`,
+    /// including cross-year substitute holidays on December 31 (for example USA observed New Year's
+    /// Day defined in `year + 1`).
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if `provider_or_iso`, `locale`, or `date.year()` is invalid.
+    pub fn holidays_on_in(
+        &self,
+        provider_or_iso: &str,
+        date: Date,
+        locale: Option<&str>,
+    ) -> Result<HolidayList, HolidaysError> {
+        let provider = resolve_provider_name(provider_or_iso)?;
+        let locale = locale.unwrap_or(&self.locale);
+        let year = i32::from(date.year());
+
+        let cal = Yasumi::create(&provider, year, Some(locale))?;
+        let mut combined: Vec<Holiday> = cal.on(date).into_vec();
+
+        if date.month() == 12 && date.day() == 31 && year < YEAR_UPPER_BOUND {
+            let next_cal = Yasumi::create(&provider, year + 1, Some(locale))?;
+            let mut seen: BTreeSet<(String, Date)> =
+                combined.iter().map(|h| (h.key().to_string(), h.date())).collect();
+            for h in next_cal.on(date) {
+                if seen.insert((h.key().to_string(), h.date())) {
+                    combined.push(h);
+                }
+            }
+        }
+
+        Ok(HolidayList::new(combined))
+    }
+
+    /// Returns `true` if `date` is a holiday for this service's default provider, including
+    /// cross-year December 31 substitute holidays.
     ///
     /// # Errors
     ///
     /// Returns [`HolidaysError::InvalidYear`] if `date.year()` is outside `1000..=9999`.
     pub fn is_holiday(&self, date: Date) -> Result<bool, HolidaysError> {
-        Ok(self.calendar(i32::from(date.year()))?.is_holiday(date))
+        self.is_holiday_in(&self.provider, date)
     }
 
-    /// Returns `true` if `date` is a holiday for `provider_or_iso`.
+    /// Returns `true` if `date` is a holiday for `provider_or_iso`, including cross-year
+    /// December 31 substitute holidays.
     ///
     /// # Errors
     ///
     /// Returns an error if `provider_or_iso` is unknown or `date.year()` is out of range.
     pub fn is_holiday_in(&self, provider_or_iso: &str, date: Date) -> Result<bool, HolidaysError> {
-        Ok(self
-            .calendar_for(provider_or_iso, i32::from(date.year()), None)?
-            .is_holiday(date))
+        Ok(!self.holidays_on_in(provider_or_iso, date, None)?.is_empty())
     }
 
     /// Returns `true` if `date` is a weekend day for this service's default provider.
@@ -160,55 +200,105 @@ impl Holidays {
     }
 
     /// Returns `true` if `date` is a working day (neither holiday nor weekend) for this service's
-    /// default provider.
+    /// default provider, accounting for cross-year December 31 substitute holidays.
     ///
     /// # Errors
     ///
     /// Returns [`HolidaysError::InvalidYear`] if `date.year()` is outside `1000..=9999`.
     pub fn is_working_day(&self, date: Date) -> Result<bool, HolidaysError> {
-        Ok(self.calendar(i32::from(date.year()))?.is_working_day(date))
+        self.is_working_day_in(&self.provider, date)
     }
 
-    /// Returns `true` if `date` is a working day for `provider_or_iso`.
+    /// Returns `true` if `date` is a working day for `provider_or_iso`, accounting for cross-year
+    /// December 31 substitute holidays.
     ///
     /// # Errors
     ///
     /// Returns an error if `provider_or_iso` is unknown or `date.year()` is out of range.
     pub fn is_working_day_in(&self, provider_or_iso: &str, date: Date) -> Result<bool, HolidaysError> {
-        Ok(self
-            .calendar_for(provider_or_iso, i32::from(date.year()), None)?
-            .is_working_day(date))
+        let cal = self.calendar_for(provider_or_iso, i32::from(date.year()), None)?;
+        if cal.is_weekend_day(date) {
+            return Ok(false);
+        }
+        Ok(!self.is_holiday_in(provider_or_iso, date)?)
     }
 
-    /// Finds the `working_days`-th working day after `start_date` using the default provider.
+    /// Finds the `working_days`-th working day after `start_date` using the default provider,
+    /// accounting for cross-year December 31 substitute holidays.
     ///
     /// PHP equivalent: `Yasumi::nextWorkingDay($defaultProvider, $startDate, $workingDays)`.
     ///
     /// # Errors
     ///
-    /// Returns an error if traversal leaves Yasumi's supported year range.
+    /// Returns [`HolidaysError::InvalidYear`] if traversal leaves `1000..=9999`.
     pub fn next_working_day(&self, start_date: Date, working_days: u32) -> Result<Date, HolidaysError> {
-        Yasumi::next_working_day(&self.provider, start_date, working_days)
+        self.step_working_day(start_date, working_days, 1)
     }
 
-    /// Finds the `working_days`-th working day before `start_date` using the default provider.
+    /// Finds the `working_days`-th working day before `start_date` using the default provider,
+    /// accounting for cross-year December 31 substitute holidays.
     ///
     /// PHP equivalent: `Yasumi::prevWorkingDay($defaultProvider, $startDate, $workingDays)`.
     ///
     /// # Errors
     ///
-    /// Returns an error if traversal leaves Yasumi's supported year range.
+    /// Returns [`HolidaysError::InvalidYear`] if traversal leaves `1000..=9999`.
     pub fn prev_working_day(&self, start_date: Date, working_days: u32) -> Result<Date, HolidaysError> {
-        Yasumi::prev_working_day(&self.provider, start_date, working_days)
+        self.step_working_day(start_date, working_days, -1)
     }
 
-    /// Returns all holidays falling on `date` for this service's default provider and locale.
+    fn step_working_day(
+        &self,
+        start_date: Date,
+        mut remaining: u32,
+        step: i64,
+    ) -> Result<Date, HolidaysError> {
+        let mut date = start_date;
+        let mut cal: Option<HolidayCalendar> = None;
+
+        while remaining > 0 {
+            if step > 0 && date == Date::constant(9999, 12, 31) {
+                return Err(HolidaysError::InvalidYear {
+                    year: 10_000,
+                    min: YEAR_LOWER_BOUND,
+                    max: YEAR_UPPER_BOUND,
+                });
+            }
+            if step < 0 && date == Date::constant(1000, 1, 1) {
+                return Err(HolidaysError::InvalidYear {
+                    year: 999,
+                    min: YEAR_LOWER_BOUND,
+                    max: YEAR_UPPER_BOUND,
+                });
+            }
+            date = add_days(date, step)?;
+            let year = i32::from(date.year());
+            if cal.as_ref().is_none_or(|c| c.year() != year) {
+                cal = Some(self.calendar(year)?);
+            }
+            let mut working = cal.as_ref().is_some_and(|c| c.is_working_day(date));
+            if working && date.month() == 12 && date.day() == 31 && year < YEAR_UPPER_BOUND {
+                let next_cal = self.calendar(year + 1)?;
+                if next_cal.is_holiday(date) {
+                    working = false;
+                }
+            }
+            if working {
+                remaining -= 1;
+            }
+        }
+
+        Ok(date)
+    }
+
+    /// Returns all holidays falling on `date` for this service's default provider and locale,
+    /// including cross-year December 31 substitute holidays.
     ///
     /// # Errors
     ///
     /// Returns [`HolidaysError::InvalidYear`] if `date.year()` is outside `1000..=9999`.
     pub fn holidays_on(&self, date: Date) -> Result<HolidayList, HolidaysError> {
-        Ok(self.calendar(i32::from(date.year()))?.on(date))
+        self.holidays_on_in(&self.provider, date, None)
     }
 
     /// Returns the localized name of the first holiday falling on `date`, or `None` if `date` is
@@ -223,7 +313,8 @@ impl Holidays {
     }
 
     /// Returns all holidays falling between `start` and `end` (supporting ranges that span
-    /// multiple calendar years) using the default provider and locale.
+    /// multiple calendar years and cross-year December 31 substitute holidays) using the default
+    /// provider and locale.
     ///
     /// # Errors
     ///
@@ -241,12 +332,21 @@ impl Holidays {
             });
         }
         let start_year = i32::from(start.year());
-        let end_year = i32::from(end.year());
-        let mut combined = Vec::new();
-        for year in start_year..=end_year {
-            let cal = self.calendar(year)?;
-            combined.extend(cal.between(start, end, inclusive)?);
+        let mut last_year = i32::from(end.year());
+        if end.month() == 12 && end.day() == 31 && last_year < YEAR_UPPER_BOUND {
+            last_year += 1;
         }
+        let mut combined = Vec::new();
+        let mut seen: BTreeSet<(String, Date)> = BTreeSet::new();
+        for year in start_year..=last_year {
+            let cal = self.calendar(year)?;
+            for h in cal.between(start, end, inclusive)? {
+                if seen.insert((h.key().to_string(), h.date())) {
+                    combined.push(h);
+                }
+            }
+        }
+        combined.sort_by_key(Holiday::date);
         Ok(HolidayList::new(combined))
     }
 }

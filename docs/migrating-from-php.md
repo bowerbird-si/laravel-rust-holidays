@@ -70,8 +70,11 @@ fn example() -> Result<(), HolidaysError> {
 | `MissingTranslationException` | `HolidaysError::MissingTranslation` |
 | `\InvalidArgumentException` | `HolidaysError::InvalidArgument` |
 
-## Migration notes
+## Migration notes and differences from PHP
 
-- **Explicit year parameter:** `Yasumi::create` in Rust requires an explicit `i32` year rather than reading the system clock implicitly. Pass the year from your application clock (`laravel::now().year()` or `jiff::Zoned::now().year()`).
-- **DST-free dates:** `Holiday` stores a `jiff::civil::Date` rather than extending a timezone-bearing `DateTime`. Format with `holiday.to_string()` for `YYYY-MM-DD`.
-- **Parity status:** All 82 abilities in [`parity.toml`](../parity.toml) are `covered` (0 `diverged`, 0 `planned`) and verified against 268 PHP 8.5 fixtures.
+- **`factory.default_year`:** `Yasumi::create` and `Yasumi::create_by_iso3166_2` require an explicit `i32` year rather than reading the ambient system clock implicitly. Pass the year from your application clock (`laravel::now().year()` or `jiff::Zoned::now().year()`).
+- **`factory.custom_provider`:** Rust has no runtime FQCN class autoloading. Built-in providers load via `Yasumi::create` / `Yasumi::create_by_iso3166_2`, and custom holidays are added or removed with `HolidayCalendar::add_holiday` and `remove_holiday`.
+- **`holiday.json_serialize`:** With the optional `serde` feature enabled, `Holiday` serializes clean Rust fields (`key`, `date`, `holiday_type`, `translations`) instead of PHP `\DateTime` object internals.
+- **`holiday.translations_load_dir`:** All 97 bundled translation tables are compiled into static Rust data (`Translations::global()`); add custom entries programmatically with `Translations::add_translation`.
+- **Typed parameters and DST-free dates:** `Holiday` stores a `jiff::civil::Date` (`holiday.to_string()` formats `YYYY-MM-DD`), `between()` takes an explicit `inclusive: bool`, and `next_working_day` / `prev_working_day` accept `u32` (preventing negative counts at compile time).
+- **Parity status:** All 86 abilities in [`parity.toml`](../parity.toml) are accounted for (82 `covered`, 4 `diverged`, 0 `planned`) and verified against 269 PHP 8.5 fixtures.

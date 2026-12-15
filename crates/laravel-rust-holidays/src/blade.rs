@@ -84,16 +84,14 @@ fn eval_holiday_name(holidays: &Holidays, args: &[Value<'_>]) -> Result<Option<S
         }
     };
 
-    let cal = match provider {
-        Some(p) => holidays
-            .calendar_for(p, i32::from(date.year()), locale)
-            .map_err(render_error)?,
+    let list = match provider {
+        Some(p) => holidays.holidays_on_in(p, date, locale).map_err(render_error)?,
         None => holidays
-            .calendar_for(holidays.default_provider(), i32::from(date.year()), locale)
+            .holidays_on_in(holidays.default_provider(), date, locale)
             .map_err(render_error)?,
     };
 
-    Ok(cal.on(date).as_slice().first().map(|h| h.name()))
+    Ok(list.as_slice().first().map(|h| h.name()))
 }
 
 fn parse_date_and_optional_provider<'s, 'v>(

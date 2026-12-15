@@ -666,6 +666,37 @@ fn filters_and_provider_methods_match_php_fixtures() {
                     .collect();
                 assert_eq!(cal.holiday_names(), exp_names, "case '{id}' holiday_names");
             }
+            "seasonal_positive" => {
+                let provider = case["provider"].as_str().expect("provider");
+                let year = case["year"].as_i64().expect("year") as i32;
+                let mut cal = Yasumi::create(provider, year, None).expect("provider");
+                for item in case["added_seasonal"].as_array().expect("added_seasonal") {
+                    let h = Holiday::new(
+                        item["key"].as_str().expect("key"),
+                        BTreeMap::new(),
+                        parse_date(item["date"].as_str().expect("date")),
+                        DEFAULT_LOCALE,
+                        HolidayType::Season,
+                    )
+                    .expect("season holiday");
+                    cal.add_holiday(h);
+                }
+                let seasonal = SeasonalHolidaysFilter::apply(cal.holidays());
+                let exp_seasonal = &case["seasonal"];
+                assert_eq!(
+                    seasonal.count(),
+                    exp_seasonal["count"].as_u64().expect("count") as usize,
+                    "case '{id}': seasonal count mismatch"
+                );
+                let exp_h: Vec<HolidayTuple> =
+                    serde_json::from_value(exp_seasonal["holidays"].clone()).expect("holidays");
+                assert_holidays_match(id, seasonal.as_slice(), &exp_h);
+                assert_eq!(
+                    cal.official().count(),
+                    case["official_count"].as_u64().expect("official_count") as usize,
+                    "case '{id}': official_count mismatch"
+                );
+            }
             other => panic!("case '{id}': unknown kind '{other}'"),
         }
     }
@@ -801,6 +832,40 @@ fn translations_match_php_fixtures() {
                     custom_sub.name_in(&["fr"]).expect("fr"),
                     case["custom_sub_override_fr"].as_str().expect("s"),
                     "case '{id}' custom sub fr"
+                );
+
+                let mut base_fr_names = BTreeMap::new();
+                base_fr_names.insert("en".to_string(), "Base Day".to_string());
+                base_fr_names.insert("fr".to_string(), "Jour de Base".to_string());
+                let base_fr = Holiday::new(
+                    "customBase",
+                    base_fr_names,
+                    parse_date("2026-08-01"),
+                    "fr_FR",
+                    HolidayType::Official,
+                )
+                .expect("base fr");
+                let mut sub_fr_names = BTreeMap::new();
+                sub_fr_names.insert("en".to_string(), "Custom Observed".to_string());
+                sub_fr_names.insert("fr".to_string(), "Observé personnalisé".to_string());
+                let mut custom_sub_fr = Holiday::substitute(
+                    base_fr,
+                    sub_fr_names,
+                    parse_date("2026-08-03"),
+                    "fr_FR",
+                    HolidayType::Official,
+                )
+                .expect("custom sub fr");
+                custom_sub_fr.merge_global_translations(global);
+                assert_eq!(
+                    custom_sub_fr.name(),
+                    case["custom_sub_fr_default"].as_str().expect("s"),
+                    "case '{id}' custom sub fr default"
+                );
+                assert_eq!(
+                    custom_sub_fr.name_in(&[]).expect("empty"),
+                    case["custom_sub_fr_empty_array"].as_str().expect("s"),
+                    "case '{id}' custom sub fr empty array"
                 );
             }
             other => panic!("case '{id}': unknown kind '{other}'"),

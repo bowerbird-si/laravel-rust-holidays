@@ -116,12 +116,15 @@ impl Yasumi {
     /// skipping both holidays and weekends (crossing year boundaries as needed).
     ///
     /// When `working_days == 0`, returns `start_date` unchanged (matching PHP Yasumi).
+    /// Matches upstream `azuyalabs/yasumi` 2.13.0 (`azuyalabs/yasumi#444`): each stepped date
+    /// queries only that date's calendar year.
     ///
     /// PHP equivalent: `Yasumi::nextWorkingDay($class, $startDate, $workingDays = 1)`.
     ///
     /// # Errors
     ///
-    /// Returns an error if `provider` is unknown or traversal crosses outside `1000..=9999`.
+    /// Returns [`HolidaysError::ProviderNotFound`] if `provider` is unknown, or
+    /// [`HolidaysError::InvalidYear`] if traversal crosses outside `1000..=9999`.
     pub fn next_working_day(
         provider: &str,
         start_date: Date,
@@ -134,12 +137,15 @@ impl Yasumi {
     /// skipping both holidays and weekends (crossing year boundaries as needed).
     ///
     /// When `working_days == 0`, returns `start_date` unchanged (matching PHP Yasumi).
+    /// Matches upstream `azuyalabs/yasumi` 2.13.0 (`azuyalabs/yasumi#444`): each stepped date
+    /// queries only that date's calendar year.
     ///
     /// PHP equivalent: `Yasumi::prevWorkingDay($class, $startDate, $workingDays = 1)`.
     ///
     /// # Errors
     ///
-    /// Returns an error if `provider` is unknown or traversal crosses outside `1000..=9999`.
+    /// Returns [`HolidaysError::ProviderNotFound`] if `provider` is unknown, or
+    /// [`HolidaysError::InvalidYear`] if traversal crosses outside `1000..=9999`.
     pub fn prev_working_day(
         provider: &str,
         start_date: Date,
@@ -159,6 +165,20 @@ fn step_working_day(
     let mut cal: Option<HolidayCalendar> = None;
 
     while remaining > 0 {
+        if step > 0 && date == Date::constant(9999, 12, 31) {
+            return Err(HolidaysError::InvalidYear {
+                year: 10_000,
+                min: YEAR_LOWER_BOUND,
+                max: YEAR_UPPER_BOUND,
+            });
+        }
+        if step < 0 && date == Date::constant(1000, 1, 1) {
+            return Err(HolidaysError::InvalidYear {
+                year: 999,
+                min: YEAR_LOWER_BOUND,
+                max: YEAR_UPPER_BOUND,
+            });
+        }
         date = add_days(date, step)?;
         let year = i32::from(date.year());
         let needs_reload = cal.as_ref().is_none_or(|c| c.year() != year);

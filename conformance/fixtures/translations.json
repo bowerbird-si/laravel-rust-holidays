@@ -1492,7 +1492,9 @@
             "us_sub_nl": "substituteHoliday:independenceDay",
             "us_sub_unknown_explicit": "substituteHoliday:independenceDay",
             "custom_sub_override_en": "Custom Observed",
-            "custom_sub_override_fr": "Custom Observed"
+            "custom_sub_override_fr": "Custom Observed",
+            "custom_sub_fr_default": "Observé personnalisé",
+            "custom_sub_fr_empty_array": "Custom Observed"
         }
     ]
 }

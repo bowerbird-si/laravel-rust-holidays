@@ -27,521 +27,912 @@ count = 268
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-15
-
-# ---------------------------------------------------------------------------
-# Factory (Yasumi)
-# ---------------------------------------------------------------------------
 
 [[ability]]
 id = "factory.create"
 upstream = "Yasumi::create($class, $year = null, $locale = 'en_US')"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::factory_and_errors_match_php_fixtures",
+  "conformance/fixtures/factory.json#factory-create-belgium-2026",
+  "conformance/fixtures/factory.json#factory-create-slash-subregion",
+  "conformance/fixtures/factory.json#factory-create-backslash-subregion",
+  "conformance/fixtures/factory.json#factory-create-czechia-alias",
+]
 
 [[ability]]
 id = "factory.create_by_iso3166_2"
 upstream = "Yasumi::createByISO3166_2($isoCode, $year = null, $locale = 'en_US')"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::factory_and_errors_match_php_fixtures",
+  "conformance/fixtures/factory.json#factory-create-iso-be",
+  "conformance/fixtures/factory.json#factory-create-iso-au-tas-nw-ch",
+  "conformance/fixtures/factory.json#factory-create-iso-us-nyse",
+]
 
 [[ability]]
 id = "factory.get_providers"
 upstream = "Yasumi::getProviders() (all 159 ISO 3166-2 provider mappings)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::factory_and_errors_match_php_fixtures",
+  "conformance/fixtures/factory.json#factory-providers-map",
+]
 
 [[ability]]
 id = "factory.get_available_locales"
-upstream = "Yasumi::getAvailableLocales() (all 747 supported locales)"
-status = "planned"
+upstream = "Yasumi::getAvailableLocales() (all 745 supported locales)"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::factory_and_errors_match_php_fixtures",
+  "conformance/fixtures/factory.json#factory-available-locales",
+]
 
 [[ability]]
 id = "factory.year_bounds"
 upstream = "Yasumi::YEAR_LOWER_BOUND (1000) / YEAR_UPPER_BOUND (9999) and InvalidYearException"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::factory_and_errors_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::year_bounds_and_boundary_traversal",
+  "conformance/fixtures/factory.json#factory-year-bounds",
+  "conformance/fixtures/factory.json#factory-err-year-too-low",
+  "conformance/fixtures/factory.json#factory-err-year-too-high",
+]
 
 [[ability]]
 id = "factory.errors"
 upstream = "ProviderNotFoundException and UnknownLocaleException"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::factory_and_errors_match_php_fixtures",
+  "conformance/fixtures/factory.json#factory-err-unknown-provider",
+  "conformance/fixtures/factory.json#factory-err-abstract-provider",
+  "conformance/fixtures/factory.json#factory-err-unknown-iso",
+  "conformance/fixtures/factory.json#factory-err-unknown-locale",
+]
 
 [[ability]]
 id = "factory.next_working_day"
 upstream = "Yasumi::nextWorkingDay($class, $startDate, $workingDays = 1)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::leap_year_and_century_date_arithmetic",
+  "conformance/fixtures/filters-and-methods.json#wd-be-next-new-year-2026",
+  "conformance/fixtures/filters-and-methods.json#wd-us-year-cross-10",
+  "conformance/fixtures/filters-and-methods.json#wd-ir-friday-weekend-2026",
+]
 
 [[ability]]
 id = "factory.prev_working_day"
 upstream = "Yasumi::prevWorkingDay($class, $startDate, $workingDays = 1)"
-status = "planned"
+status = "covered"
 core = true
-
-# ---------------------------------------------------------------------------
-# Holiday, SubstituteHoliday and Translations
-# ---------------------------------------------------------------------------
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::year_bounds_and_boundary_traversal",
+  "conformance/fixtures/filters-and-methods.json#wd-be-prev-new-year-2026",
+  "conformance/fixtures/filters-and-methods.json#wd-us-prev-substitute-july4-2026",
+  "conformance/fixtures/filters-and-methods.json#wd-ir-prev-nowruz-2026",
+]
 
 [[ability]]
 id = "holiday.types"
 upstream = "Holiday::TYPE_OFFICIAL, TYPE_OBSERVANCE, TYPE_SEASON, TYPE_BANK, TYPE_OTHER"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#filter-be-2026",
+  "conformance/fixtures/filters-and-methods.json#filter-us-nyse-2026",
+]
 
 [[ability]]
 id = "holiday.properties"
 upstream = "Holiday::getKey(), getType(), __toString() (Y-m-d), blank-key validation"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::factory_and_errors_match_php_fixtures",
+  "conformance/fixtures/factory.json#factory-err-holiday-blank-key",
+  "conformance/fixtures/factory.json#factory-create-belgium-2026",
+]
 
 [[ability]]
 id = "holiday.get_name"
 upstream = "Holiday::getName($locales) with locale parent expansion, fallback and MissingTranslationException"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::translations_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::factory_and_errors_match_php_fixtures",
+  "conformance/fixtures/translations.json#translations-fallback-resolution",
+  "conformance/fixtures/factory.json#factory-err-missing-translation",
+]
 
 [[ability]]
 id = "holiday.substitute"
 upstream = "SubstituteHoliday (substituteHoliday:<key>, getSubstitutedHoliday, same-date rejection, {0} observed)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::translations_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::substitute_day_rules_and_count_deduplication",
+  "conformance/fixtures/factory.json#factory-err-substitute-same-date",
+  "conformance/fixtures/translations.json#translations-fallback-resolution",
+]
 
 [[ability]]
 id = "holiday.translations"
 upstream = "Translations (addTranslation, getTranslation, getTranslations, mergeGlobalTranslations, 97 global files)"
-status = "planned"
+status = "covered"
 core = true
-
-# ---------------------------------------------------------------------------
-# Provider methods (ProviderInterface / AbstractProvider)
-# ---------------------------------------------------------------------------
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::translations_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::belgium_exactness_across_locales_and_filters",
+  "conformance/fixtures/translations.json#translations-global-bundle",
+  "conformance/fixtures/translations.json#tr-be-2026",
+]
 
 [[ability]]
 id = "provider.get_holidays"
 upstream = "getHolidays(), getHoliday($key), getHolidayNames(), getHolidayDates(), chronological sort"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#filter-be-2026",
+]
 
 [[ability]]
 id = "provider.count"
 upstream = "count() deduplicating SubstituteHoliday against its substituted holiday"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::substitute_day_rules_and_count_deduplication",
+  "conformance/fixtures/filters-and-methods.json#filter-us-2026",
+  "conformance/fixtures/filters-and-methods.json#filter-gb-2026",
+]
 
 [[ability]]
 id = "provider.day_queries"
 upstream = "isHoliday($date), isWeekendDay($date) with WEEKEND_DATA, isWorkingDay($date)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#day-queries-belgium-2026",
+  "conformance/fixtures/filters-and-methods.json#day-queries-iran-2026",
+  "conformance/fixtures/filters-and-methods.json#day-queries-weekend-data-table",
+]
 
 [[ability]]
 id = "provider.when_and_weekday"
 upstream = "whenIs($key), whatWeekDayIs($key), HolidayNotFoundException and blank-key validation"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::factory_and_errors_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#methods-belgium-2026",
+  "conformance/fixtures/factory.json#factory-err-when-is-missing",
+  "conformance/fixtures/factory.json#factory-err-when-is-blank",
+]
 
 [[ability]]
 id = "provider.next_and_previous"
 upstream = "next($key), previous($key), getYear(), getSources()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::year_bounds_and_boundary_traversal",
+  "conformance/fixtures/filters-and-methods.json#methods-belgium-2026",
+]
 
 [[ability]]
 id = "provider.mutate"
 upstream = "addHoliday($holiday), removeHoliday($key)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#methods-mutate-belgium-2026",
+]
 
 [[ability]]
 id = "provider.between_and_on"
 upstream = "between($startDate, $endDate, $equals = true) and on($date)"
-status = "planned"
+status = "covered"
 core = true
-
-# ---------------------------------------------------------------------------
-# Filters (Yasumi\Filters\*)
-# ---------------------------------------------------------------------------
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::factory_and_errors_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#filter-be-2026",
+  "conformance/fixtures/factory.json#factory-err-between-inverted",
+]
 
 [[ability]]
 id = "filter.official"
 upstream = "OfficialHolidaysFilter and count()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#filter-be-2026",
+  "conformance/fixtures/filters-and-methods.json#filter-us-2026",
+]
 
 [[ability]]
 id = "filter.observed"
 upstream = "ObservedHolidaysFilter and count()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#filter-be-2026",
+  "conformance/fixtures/filters-and-methods.json#filter-nl-2026",
+]
 
 [[ability]]
 id = "filter.seasonal"
 upstream = "SeasonalHolidaysFilter and count()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::dst_free_civil_dates_and_dst_helpers",
+  "conformance/fixtures/filters-and-methods.json#filter-be-2026",
+]
 
 [[ability]]
 id = "filter.bank"
 upstream = "BankHolidaysFilter and count()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#filter-gb-2026",
+]
 
 [[ability]]
 id = "filter.other"
 upstream = "OtherHolidaysFilter and count()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#filter-nl-2026",
+  "conformance/fixtures/filters-and-methods.json#filter-us-nyse-2026",
+]
 
 [[ability]]
 id = "filter.between"
 upstream = "BetweenFilter (inclusive and exclusive bounds) and count()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#filter-us-2026",
+  "conformance/fixtures/filters-and-methods.json#filter-jp-2026",
+]
 
 [[ability]]
 id = "filter.on"
 upstream = "OnFilter and count()"
-status = "planned"
+status = "covered"
 core = true
-
-# ---------------------------------------------------------------------------
-# Movable feasts & calendar helpers
-# ---------------------------------------------------------------------------
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::filters_and_provider_methods_match_php_fixtures",
+  "conformance/fixtures/filters-and-methods.json#filter-be-2026",
+  "conformance/fixtures/filters-and-methods.json#filter-be-2026-empty-on",
+]
 
 [[ability]]
 id = "calendar.christian_easter"
 upstream = "ChristianHolidays::calculateEaster() (Gregorian & Julian <= 1752) and derived Western Christian feasts"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::calendar_helpers_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::year_bounds_and_boundary_traversal",
+  "conformance/fixtures/calendar.json#calendar-western-easter-range",
+  "conformance/fixtures/calendar.json#calendar-christian-helpers-2026",
+]
 
 [[ability]]
 id = "calendar.orthodox_easter"
 upstream = "ChristianHolidays::calculateOrthodoxEaster() (Meeus Julian + Gregorian century shift)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::calendar_helpers_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::year_bounds_and_boundary_traversal",
+  "conformance/fixtures/calendar.json#calendar-orthodox-easter-range",
+]
 
 [[ability]]
 id = "calendar.common_holidays"
 upstream = "CommonHolidays fixed, weekday, and summerTime/winterTime DST transition helpers"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::calendar_helpers_match_php_fixtures",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::dst_free_civil_dates_and_dst_helpers",
+  "conformance/fixtures/calendar.json#calendar-common-helpers-2026",
+  "conformance/fixtures/calendar.json#dst-brussels-2026",
+  "conformance/fixtures/calendar.json#dst-sydney-2026",
+  "conformance/fixtures/calendar.json#dst-tokyo-2026",
+]
 
 [[ability]]
 id = "calendar.equinox_and_lunar"
 upstream = "Japan equinox polynomial (1900-2150), SouthKorea KASI lunar table (1949-2050), NewZealand Matariki table (2022-2052)"
-status = "planned"
+status = "covered"
 core = true
-
-# ---------------------------------------------------------------------------
-# Country and sub-region providers (all 160 providers across 51 countries)
-# ---------------------------------------------------------------------------
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::calendar_helpers_match_php_fixtures",
+  "conformance/fixtures/calendar.json#calendar-japan-equinox-1900-2150",
+  "conformance/fixtures/calendar.json#calendar-south-korea-lunar-1949-2050",
+  "conformance/fixtures/calendar.json#calendar-new-zealand-matariki-2020-2055",
+]
 
 [[ability]]
 id = "provider.andorra"
 upstream = "Yasumi\\Provider\\Andorra (AD)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Andorra",
+]
 
 [[ability]]
 id = "provider.argentina"
 upstream = "Yasumi\\Provider\\Argentina (AR)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Argentina",
+]
 
 [[ability]]
 id = "provider.australia"
 upstream = "Yasumi\\Provider\\Australia and all 17 state/regional sub-providers (AU, AU-*)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Australia",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Australia-1900-2100",
+]
 
 [[ability]]
 id = "provider.austria"
 upstream = "Yasumi\\Provider\\Austria and all 9 state sub-providers (AT, AT-1..AT-9)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Austria",
+]
 
 [[ability]]
 id = "provider.belgium"
 upstream = "Yasumi\\Provider\\Belgium (BE)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Belgium",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Belgium-1900-2100",
+  "crates/laravel-rust-holidays-core/tests/edge_cases.rs::belgium_exactness_across_locales_and_filters",
+  "conformance/fixtures/translations.json#tr-be-2026",
+]
 
 [[ability]]
 id = "provider.bosnia"
 upstream = "Yasumi\\Provider\\Bosnia (BA)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Bosnia",
+]
 
 [[ability]]
 id = "provider.brazil"
 upstream = "Yasumi\\Provider\\Brazil (BR)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Brazil",
+]
 
 [[ability]]
 id = "provider.bulgaria"
 upstream = "Yasumi\\Provider\\Bulgaria (BG)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Bulgaria",
+]
 
 [[ability]]
 id = "provider.canada"
 upstream = "Yasumi\\Provider\\Canada and all 13 provincial/territorial sub-providers (CA, CA-*)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Canada",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Canada-1900-2100",
+]
 
 [[ability]]
 id = "provider.colombia"
 upstream = "Yasumi\\Provider\\Colombia (CO)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Colombia",
+]
 
 [[ability]]
 id = "provider.croatia"
 upstream = "Yasumi\\Provider\\Croatia (HR)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Croatia",
+]
 
 [[ability]]
 id = "provider.czech_republic"
 upstream = "Yasumi\\Provider\\CzechRepublic and Czechia alias (CZ)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-CzechRepublic",
+  "conformance/fixtures/providers-grid.json#provider-grid-Czechia",
+]
 
 [[ability]]
 id = "provider.denmark"
 upstream = "Yasumi\\Provider\\Denmark (DK)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Denmark",
+]
 
 [[ability]]
 id = "provider.ecuador"
 upstream = "Yasumi\\Provider\\Ecuador (EC)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Ecuador",
+]
 
 [[ability]]
 id = "provider.estonia"
 upstream = "Yasumi\\Provider\\Estonia (EE)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Estonia",
+]
 
 [[ability]]
 id = "provider.finland"
 upstream = "Yasumi\\Provider\\Finland (FI)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Finland",
+]
 
 [[ability]]
 id = "provider.france"
 upstream = "Yasumi\\Provider\\France and 3 Alsace-Moselle sub-providers (FR, FR-57, FR-67, FR-68)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-France",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-France-1900-2100",
+]
 
 [[ability]]
 id = "provider.georgia"
 upstream = "Yasumi\\Provider\\Georgia (GE)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Georgia",
+]
 
 [[ability]]
 id = "provider.germany"
 upstream = "Yasumi\\Provider\\Germany and all 16 state sub-providers (DE, DE-*)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Germany",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Germany-1900-2100",
+]
 
 [[ability]]
 id = "provider.greece"
 upstream = "Yasumi\\Provider\\Greece (GR)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Greece",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Greece-1900-2100",
+]
 
 [[ability]]
 id = "provider.hungary"
 upstream = "Yasumi\\Provider\\Hungary (HU)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Hungary",
+]
 
 [[ability]]
 id = "provider.iran"
 upstream = "Yasumi\\Provider\\Iran (IR)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Iran",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Iran-1900-2100",
+]
 
 [[ability]]
 id = "provider.ireland"
 upstream = "Yasumi\\Provider\\Ireland (IE)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Ireland",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Ireland-1900-2100",
+]
 
 [[ability]]
 id = "provider.italy"
 upstream = "Yasumi\\Provider\\Italy (IT)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Italy",
+]
 
 [[ability]]
 id = "provider.japan"
 upstream = "Yasumi\\Provider\\Japan (JP)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Japan",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Japan-1900-2100",
+]
 
 [[ability]]
 id = "provider.kenya"
 upstream = "Yasumi\\Provider\\Kenya (KE)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Kenya",
+]
 
 [[ability]]
 id = "provider.latvia"
 upstream = "Yasumi\\Provider\\Latvia (LV)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Latvia",
+]
 
 [[ability]]
 id = "provider.lithuania"
 upstream = "Yasumi\\Provider\\Lithuania (LT)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Lithuania",
+]
 
 [[ability]]
 id = "provider.luxembourg"
 upstream = "Yasumi\\Provider\\Luxembourg (LU)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Luxembourg",
+]
 
 [[ability]]
 id = "provider.mexico"
 upstream = "Yasumi\\Provider\\Mexico (MX)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Mexico",
+]
 
 [[ability]]
 id = "provider.netherlands"
 upstream = "Yasumi\\Provider\\Netherlands (NL)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Netherlands",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Netherlands-1900-2100",
+]
 
 [[ability]]
 id = "provider.new_zealand"
 upstream = "Yasumi\\Provider\\NewZealand (NZ)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-NewZealand",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-NewZealand-1900-2100",
+]
 
 [[ability]]
 id = "provider.norway"
 upstream = "Yasumi\\Provider\\Norway (NO)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Norway",
+]
 
 [[ability]]
 id = "provider.poland"
 upstream = "Yasumi\\Provider\\Poland (PL)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Poland",
+]
 
 [[ability]]
 id = "provider.portugal"
 upstream = "Yasumi\\Provider\\Portugal (PT)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Portugal",
+]
 
 [[ability]]
 id = "provider.romania"
 upstream = "Yasumi\\Provider\\Romania (RO)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Romania",
+]
 
 [[ability]]
 id = "provider.russia"
 upstream = "Yasumi\\Provider\\Russia (RU)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Russia",
+]
 
 [[ability]]
 id = "provider.san_marino"
 upstream = "Yasumi\\Provider\\SanMarino (SM)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-SanMarino",
+]
 
 [[ability]]
 id = "provider.slovakia"
 upstream = "Yasumi\\Provider\\Slovakia (SK)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Slovakia",
+]
 
 [[ability]]
 id = "provider.slovenia"
 upstream = "Yasumi\\Provider\\Slovenia (SI)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Slovenia",
+]
 
 [[ability]]
 id = "provider.south_africa"
 upstream = "Yasumi\\Provider\\SouthAfrica (ZA)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-SouthAfrica",
+]
 
 [[ability]]
 id = "provider.south_korea"
 upstream = "Yasumi\\Provider\\SouthKorea (KR)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-SouthKorea",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-SouthKorea-1900-2100",
+]
 
 [[ability]]
 id = "provider.spain"
 upstream = "Yasumi\\Provider\\Spain and all 19 autonomous community sub-providers (ES, ES-*)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Spain",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Spain-1900-2100",
+]
 
 [[ability]]
 id = "provider.sweden"
 upstream = "Yasumi\\Provider\\Sweden (SE)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Sweden",
+]
 
 [[ability]]
 id = "provider.switzerland"
 upstream = "Yasumi\\Provider\\Switzerland and all 26 canton sub-providers (CH, CH-*)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Switzerland",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Switzerland-1900-2100",
+]
 
 [[ability]]
 id = "provider.turkey"
 upstream = "Yasumi\\Provider\\Turkey (TR)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Turkey",
+]
 
 [[ability]]
 id = "provider.ukraine"
 upstream = "Yasumi\\Provider\\Ukraine (UA)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Ukraine",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-Ukraine-1900-2100",
+]
 
 [[ability]]
 id = "provider.united_kingdom"
 upstream = "Yasumi\\Provider\\UnitedKingdom and 4 constituent nations (GB, GB-ENG, GB-NIR, GB-SCT, GB-WLS)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-UnitedKingdom",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-UnitedKingdom-1900-2100",
+]
 
 [[ability]]
 id = "provider.usa"
 upstream = "Yasumi\\Provider\\USA and USA/NYSE (US, US-NYSE)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-USA",
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::flagship_providers_full_range_1900_2100_match_php_fixtures",
+  "conformance/fixtures/providers-full-range.json#provider-full-USA-1900-2100",
+]
 
 [[ability]]
 id = "provider.uzbekistan"
 upstream = "Yasumi\\Provider\\Uzbekistan (UZ)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Uzbekistan",
+]
 
 [[ability]]
 id = "provider.venezuela"
 upstream = "Yasumi\\Provider\\Venezuela (VE)"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+  "crates/laravel-rust-holidays-core/tests/conformance.rs::all_160_providers_grid_match_php_fixtures",
+  "conformance/fixtures/providers-grid.json#provider-grid-Venezuela",
+]

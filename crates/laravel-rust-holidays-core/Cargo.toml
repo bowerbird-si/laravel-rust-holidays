@@ -1,0 +1,33 @@
+[package]
+name = "laravel-rust-holidays-core"
+description = "Rust port of azuyalabs/yasumi: framework-free public holidays, movable feasts, filters, and working-day calculations. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-holidays-core"
+readme = "README.md"
+keywords = ["laravel", "holidays", "yasumi", "calendar", "azuyalabs"]
+categories = ["date-and-time", "internationalization"]
+include = ["src/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[features]
+default = []
+## Enables `serde::Serialize` and `serde::Deserialize` on public holiday types.
+serde = ["dep:serde", "jiff/serde"]
+
+[dependencies]
+jiff.workspace = true
+serde = { version = "1", features = ["derive"], optional = true }
+thiserror.workspace = true
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+# 1.0.157 is the first version without RUSTSEC-2026-0649 and RUSTSEC-2026-0650.
+serde_json = "1.0.157"
+
+[lints]
+workspace = true

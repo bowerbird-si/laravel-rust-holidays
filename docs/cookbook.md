@@ -6,7 +6,7 @@ End-to-end recipes for delivery scheduling, multi-year holiday calendars, Belgia
 
 **Goal:** Compute a due date N working days from a start date, skipping both weekends and official or substitute holidays across a year boundary.
 
-**Setup:** Use `laravel-rust-holidays` for the `Holidays` service (or call `Yasumi::next_working_day` directly from `laravel-rust-holidays-core`).
+**Setup:** Use `laravel-rust-holidays` for the `Holidays` service.
 
 ```rust
 use laravel_rust_holidays::jiff::civil::{Date, date};
@@ -25,7 +25,7 @@ fn example() -> Result<(), HolidaysError> {
 }
 ```
 
-**How it works and pitfalls:** `next_working_day` automatically reloads the provider when stepping from December 31 into January 1. Passing `working_days = 0` returns `start` unchanged even if `start` is a holiday or weekend (matching Yasumi's PHP behaviour).
+**How it works and pitfalls:** `Holidays::next_working_day` automatically reloads the provider when stepping from December 31 into January 1, and checks the following year's calendar on December 31 so cross-year substitutes (such as USA's Saturday New Year's Day observed on December 31) are skipped. The low-level `Yasumi::next_working_day` in `laravel-rust-holidays-core` only checks the current date's calendar year to preserve PHP Yasumi 2.13.0 parity (`azuyalabs/yasumi#444`), so use `Holidays::next_working_day` when cross-year observed closures matter. Passing `working_days = 0` returns `start` unchanged even if `start` is a holiday or weekend (matching Yasumi's PHP behaviour).
 
 ## List holidays across a multi-year booking window
 
@@ -47,7 +47,7 @@ fn winter_closures() -> Result<Vec<(String, String)>, HolidaysError> {
 }
 ```
 
-**How it works and pitfalls:** Unlike a single-year `HolidayCalendar::between` (which only sees holidays belonging to that calendar's year), `Holidays::holidays_between` iterates every year in `start.year()..=end.year()`. Passing `start > end` returns `Err(HolidaysError::InvalidArgument { .. })`.
+**How it works and pitfalls:** Unlike a single-year `HolidayCalendar::between` (which only sees holidays belonging to that calendar's year), `Holidays::holidays_between` iterates every year in `start.year()..=end.year()` and also inspects `end.year() + 1` when `end` falls on December 31 (below year `9999`) so cross-year substitutes observed on December 31 are included. Passing `start > end` returns `Err(HolidaysError::InvalidArgument { .. })`.
 
 ## Validate a delivery form against Belgian working days
 

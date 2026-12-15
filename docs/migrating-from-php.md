@@ -72,7 +72,7 @@ fn example() -> Result<(), HolidaysError> {
 
 ## Migration notes and differences from PHP
 
-- **`factory.default_year`:** `Yasumi::create` and `Yasumi::create_by_iso3166_2` require an explicit `i32` year rather than reading the ambient system clock implicitly. Pass the year from your application clock (`laravel::now().year()` or `jiff::Zoned::now().year()`).
+- **`factory.default_year`:** `Yasumi::create` and `Yasumi::create_by_iso3166_2` require an explicit `i32` year rather than reading the ambient system clock implicitly. Pass the year from your application clock (`i32::from(laravel::now().year())` or `i32::from(jiff::Zoned::now().year())`).
 - **`factory.custom_provider`:** Rust has no runtime FQCN class autoloading. Built-in providers load via `Yasumi::create` / `Yasumi::create_by_iso3166_2`, and custom holidays are added or removed with `HolidayCalendar::add_holiday` and `remove_holiday`.
 - **`holiday.json_serialize`:** With the optional `serde` feature enabled, `Holiday` serializes clean Rust fields (`key`, `date`, `holiday_type`, `translations`) instead of PHP `\DateTime` object internals.
 - **`holiday.translations_load_dir`:** All 97 bundled translation tables are compiled into static Rust data (`Translations::global()`); add custom entries programmatically with `Translations::add_translation`.

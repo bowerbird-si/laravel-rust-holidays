@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-holidays-conformance",
+    "description": "The PHP oracle for laravel-rust-holidays's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "azuyalabs/yasumi": "2.13.0"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

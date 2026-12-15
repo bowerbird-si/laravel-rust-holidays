@@ -56,12 +56,12 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-holidays/blob/main/
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-holidays` | none | — | — | 1.99 |
+| `laravel-rust-holidays` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
 | `laravel-rust-holidays-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-12 tests · 268 PHP fixtures (counted by `kit readme`)
+18 tests · 268 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

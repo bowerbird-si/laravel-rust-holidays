@@ -14,7 +14,24 @@ repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
 
+[features]
+default = []
+## Enables `serde::Serialize` and `serde::Deserialize` on core holiday types.
+serde = ["laravel-rust-holidays-core/serde"]
+## Registers the `is_holiday`, `is_working_day`, and `holiday_name` helpers in Oxblade.
+oxblade = ["dep:oxblade", "dep:oxblade-laravel"]
+
 [dependencies]
+jiff.workspace = true
+laravel-rust.workspace = true
+laravel-rust-holidays-core = { version = "0.1.0", path = "../laravel-rust-holidays-core" }
+oxblade = { version = "0.6", optional = true }
+oxblade-laravel = { version = "0.6", optional = true }
+
+[dev-dependencies]
+# 1.0.157 is the first version without RUSTSEC-2026-0649 and RUSTSEC-2026-0650.
+serde_json = "1.0.157"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints]
 workspace = true

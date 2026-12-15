@@ -6,6 +6,24 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
+Requires `laravel-rust` 0.3 and Rust 1.99.
+
 ### Added
 
-- The package scaffold.
+- Framework-free `laravel-rust-holidays-core` crate porting `azuyalabs/yasumi` 2.13.0: `Yasumi`
+  factory (`create`, `create_by_iso3166_2`, `next_working_day`, `prev_working_day`), `Holiday` and
+  `SubstituteHoliday` types, all 160 country and sub-region providers (including Belgium), movable
+  feast and astronomical/lunar helpers (Western and Orthodox Easter, Japanese equinoxes, South
+  Korean KASI lunar tables, New Zealand Matariki, and DST transition helpers), all seven holiday
+  filters, and bundled translations across 745 locales.
+- Laravel adapter `laravel-rust-holidays` crate: `HolidaysConfig` (`HOLIDAYS_PROVIDER`,
+  `HOLIDAYS_LOCALE`), `HolidaysServiceProvider`, facade-style `Holidays` service with cross-year
+  December 31 support, `WorkingDay`, `NotHoliday`, and `HolidayDate` validation rules, free
+  view helpers, and optional `oxblade` template helpers (`is_holiday`, `is_working_day`,
+  `holiday_name`).
+- Deterministic PHP 8.5 conformance oracle (269 fixtures across 6 files) covering 86 abilities
+  (82 covered, 4 diverged, 0 planned) at `full` parity level.
+- User documentation, cookbook recipes, PHP migration guide, troubleshooting guide, and
+  `docs/home.toml`.

@@ -13,21 +13,21 @@ Add the Laravel adapter crate:
 
 ```toml
 [dependencies]
-laravel-rust-holidays = { git = "https://github.com/bowerbird-si/laravel-rust-holidays" }
+laravel-rust-holidays = "0.1"
 ```
 
 Enable optional features as needed:
 
 ```toml
 [dependencies]
-laravel-rust-holidays = { git = "https://github.com/bowerbird-si/laravel-rust-holidays", features = ["oxblade", "serde"] }
+laravel-rust-holidays = { version = "0.1", features = ["oxblade", "serde"] }
 ```
 
 If your binary or library does not use Laravel for Rust, depend on the framework-free core crate directly:
 
 ```toml
 [dependencies]
-laravel-rust-holidays-core = { git = "https://github.com/bowerbird-si/laravel-rust-holidays" }
+laravel-rust-holidays-core = "0.1"
 ```
 
 ## Minimal runnable example

@@ -1,0 +1,1498 @@
+{
+    "cases": [
+        {
+            "id": "translations-global-bundle",
+            "kind": "global_bundle",
+            "key_count": 97,
+            "translations": {
+                "allSaintsDay": {
+                    "ca": "Dia de Tots Sants",
+                    "de": "Allerheiligen",
+                    "el": "Άγιοι Πάντες",
+                    "en": "All Saints’ Day",
+                    "es": "Día de todos los Santos",
+                    "fi": "Pyhäinpäivä",
+                    "fr": "Toussaint",
+                    "fr_BE": "La Toussaint",
+                    "hr": "Dan svih svetih",
+                    "hu": "Mindenszentek",
+                    "it": "Festa di Tutti i Santi",
+                    "it_CH": "Ognissanti",
+                    "lt": "Visų šventųjų diena (Vėlinės)",
+                    "nl": "Allerheiligen",
+                    "pl": "Uroczystość Wszystkich Świętych",
+                    "pt": "Dia de todos os Santos",
+                    "ro": "Ziua tuturor sfinților",
+                    "sk": "Sviatok Všetkých svätých",
+                    "sv": "alla helgons dag"
+                },
+                "allSaintsEve": {
+                    "da": "allehelgensaften",
+                    "en": "All Saints’ Eve",
+                    "sv": "alla helgons afton"
+                },
+                "allSoulsDay": {
+                    "en": "All Souls’ Day",
+                    "lt": "Vėlinės",
+                    "pt": "Dia de Finados"
+                },
+                "annunciation": {
+                    "el": "Ευαγγελισμός της Θεοτόκου",
+                    "en": "Annunciation",
+                    "fr": "Annonciation"
+                },
+                "anzacDay": {
+                    "en": "ANZAC Day"
+                },
+                "arborDay": {
+                    "en": "Arbor Day",
+                    "ko": "식목일"
+                },
+                "armisticeDay": {
+                    "el": "Ημέρα Ανακωχής",
+                    "en": "Armistice Day",
+                    "fr": "Armistice",
+                    "fr_FR": "Armistice 1918",
+                    "nl": "Wapenstilstand"
+                },
+                "ascensionDay": {
+                    "da": "Kristi himmelfartsdag",
+                    "de": "Christi Himmelfahrt",
+                    "de_CH": "Auffahrt",
+                    "el": "Ανάληψη του Χριστού",
+                    "en": "Ascension Day",
+                    "es": "Ascensión del Señor",
+                    "fi": "Helatorstai",
+                    "fr": "Ascension",
+                    "it": "Ascensione",
+                    "nb": "Kristi himmelfartsdag",
+                    "nl": "Hemelvaart",
+                    "sk": "Nanebovstúpenie Pána",
+                    "sv": "Kristi himmelsfärdsdag"
+                },
+                "ashWednesday": {
+                    "de": "Aschermittwoch",
+                    "en": "Ash Wednesday",
+                    "es": "Miércoles de Ceniza",
+                    "fr": "Mercredi des Cendres",
+                    "it": "Mercoledi delle Ceneri",
+                    "nl": "Aswoensdag",
+                    "pt": "Quarta-feira de Cinzas",
+                    "sk": "Popolcová streda"
+                },
+                "assumptionOfMary": {
+                    "ca": "l’Assumpció",
+                    "de": "Mariä Himmelfahrt",
+                    "el": "Κοίμηση της Θεοτόκου",
+                    "en": "Assumption of Mary",
+                    "es": "Asunción de la Virgen María",
+                    "fr": "Assomption",
+                    "hr": "Velika Gospa",
+                    "it": "Assunzione di Maria Vergine",
+                    "it_CH": "Assunzione",
+                    "lt": "Žolinė (Švč. Mergelės Marijos ėmimo į dangų diena)",
+                    "nl": "Onze Lieve Vrouw hemelvaart",
+                    "pl": "Wniebowzięcie Najświętszej Marii Panny",
+                    "pt": "Assunção de Nossa Senhora",
+                    "ro": "Adormirea Maicii Domnului",
+                    "sk": "Nanebovzatie Panny Márie",
+                    "sl": "Marijino vnebovzetje"
+                },
+                "australiaDay": {
+                    "en": "Australia Day"
+                },
+                "battleOfBoyacaDay": {
+                    "en": "Battle of Boyacá Day",
+                    "es": "Batalla de Boyacá"
+                },
+                "battleOfPichinchaDay": {
+                    "en": "Battle of Pichincha",
+                    "es": "Batalla del Pichincha"
+                },
+                "canadaDay": {
+                    "en": "Canada Day",
+                    "fr": "Fête du Canada"
+                },
+                "carnationRevolutionDay": {
+                    "en": "Freedom Day",
+                    "pt": "Dia da Liberdade"
+                },
+                "christmasDay": {
+                    "bg": "Рождество Христово",
+                    "bs_Latn": "Božić",
+                    "ca": "Nadal",
+                    "cs": "1. svátek vánoční",
+                    "cy": "Nadolig",
+                    "da": "juledag",
+                    "de": "1. Weihnachtsfeiertag",
+                    "de_AT": "Christtag",
+                    "de_CH": "Weihnachtstag",
+                    "el": "Χριστούγεννα",
+                    "en": "Christmas Day",
+                    "en_US": "Christmas",
+                    "es": "Navidad",
+                    "et": "Esimene jõulupüha",
+                    "fi": "Joulupäivä",
+                    "fr": "Noël",
+                    "hr": "Božić",
+                    "hu": "Karácsony",
+                    "it": "Natale",
+                    "ko": "기독탄신일",
+                    "lt": "Šv. Kalėdos",
+                    "lv": "Ziemassvētki",
+                    "nb": "første juledag",
+                    "nl": "eerste kerstdag",
+                    "nl_BE": "Kerstmis",
+                    "pl": "pierwszy dzień Bożego Narodzenia",
+                    "pt": "Natal",
+                    "ro": "Crăciunul",
+                    "ru": "Рождество",
+                    "sk": "Prvý sviatok vianočný",
+                    "sl": "Božič",
+                    "sv": "juldagen",
+                    "uk": "Різдво"
+                },
+                "christmasEve": {
+                    "bg": "Бъдни вечер",
+                    "cs": "Štědrý den",
+                    "cy": "Noswyl Nadolig",
+                    "da": "juleaften",
+                    "de": "Heiliger Abend",
+                    "en": "Christmas Eve",
+                    "et": "Jõululaupäev",
+                    "fr": "Réveillon de Noël",
+                    "hu": "Szenteste",
+                    "it": "Vigilia di Natale",
+                    "ko": "크리스마스 이브",
+                    "lt": "Šv. Kūčios",
+                    "lv": "Ziemassvētku vakars",
+                    "pl": "Wigilia Bożego Narodzenia",
+                    "pt": "Véspera de Natal",
+                    "ro": "Ajunul Crãciunului",
+                    "sk": "Štedrý deň",
+                    "sv": "julafton"
+                },
+                "civicHoliday": {
+                    "en": "Civic Holiday",
+                    "fr": "Premier lundi d’août"
+                },
+                "corpusChristi": {
+                    "de": "Fronleichnam",
+                    "en": "Corpus Christi",
+                    "es": "Corpus Christi",
+                    "fr": "Fête-Dieu",
+                    "hr": "Tijelovo",
+                    "it": "Corpus Domini",
+                    "pl": "Boże Ciało",
+                    "pt": "Corpus Christi",
+                    "pt_PT": "Corpo de Deus",
+                    "sk": "Božie Telo"
+                },
+                "dayAfterNewYearsDay": {
+                    "en": "Day after New Year’s Day",
+                    "ko": "새해 연휴",
+                    "ro": "A doua zi după Anul Nou"
+                },
+                "dayOfLiberation": {
+                    "de": "Tag der Befreiung",
+                    "en": "Day of Liberation"
+                },
+                "dayOfReformation": {
+                    "de": "Tag der Reformation",
+                    "en": "Day of Reformation"
+                },
+                "dayOfTheDead": {
+                    "en": "Day of the Dead",
+                    "es": "Día de Difuntos"
+                },
+                "discoveryDay": {
+                    "en": "Discovery Day",
+                    "fr": "Journée découverte"
+                },
+                "easter": {
+                    "bs_Latn": "Uskrs",
+                    "ca": "Pasqua",
+                    "cy": "Sul y Pasg",
+                    "da": "påskedag",
+                    "de": "Ostersonntag",
+                    "de_CH": "Ostern",
+                    "el": "Κυριακή του Πάσχα",
+                    "en": "Easter Sunday",
+                    "es": "Pascua de Resurrección",
+                    "et": "Ülestõusmispühade 1. püha",
+                    "fi": "Pääsiäispäivä",
+                    "fr": "Pâques",
+                    "ga": "Domhnach Cásca",
+                    "hr": "Uskrs",
+                    "hu": "Húsvét",
+                    "it": "Pasqua",
+                    "ka": "აღდგომა",
+                    "lt": "Velykos",
+                    "lv": "Lieldienas",
+                    "nb": "første påskedag",
+                    "nl": "eerste paasdag",
+                    "pl": "Wielkanoc",
+                    "pt": "Páscoa",
+                    "ro": "Paștele",
+                    "ru": "Пасха",
+                    "sl": "Velika noč",
+                    "sv": "påskdagen",
+                    "uk": "Великдень"
+                },
+                "easterMonday": {
+                    "ca": "dilluns de Pasqua",
+                    "cs": "Velikonoční pondělí",
+                    "cy": "Llun y Pasg",
+                    "da": "2. påskedag",
+                    "de": "Ostermontag",
+                    "el": "Δευτέρα του Πάσχα",
+                    "en": "Easter Monday",
+                    "es": "Lunes de Pascua",
+                    "fi": "2. pääsiäispäivä",
+                    "fr": "Lundi de Pâques",
+                    "ga": "Luan Cásca",
+                    "hr": "Uskršnji ponedjeljak",
+                    "hu": "Húsvéthétfő",
+                    "it": "Lunedì dell’Angelo",
+                    "it_CH": "Lunedi di Pasqua",
+                    "lt": "Antroji Velykų diena",
+                    "lv": "Otrās Lieldienas",
+                    "nb": "andre påskedag",
+                    "nl": "tweede paasdag",
+                    "nl_BE": "paasmaandag",
+                    "pl": "Poniedziałek Wielkanocny",
+                    "ro": "A doua zi de Paște",
+                    "sk": "Veľkonočný pondelok",
+                    "sl": "Velikonočni ponedeljek",
+                    "sv": "annandag påsk"
+                },
+                "epiphany": {
+                    "ca": "Epifania",
+                    "de": "Heilige 3 Könige",
+                    "de_AT": "Heilige Drei Könige",
+                    "de_CH": "Heilige Drei Könige",
+                    "el": "Θεοφάνεια",
+                    "en": "Epiphany",
+                    "es": "Día de Reyes",
+                    "fi": "Loppiainen",
+                    "fr": "Epiphanie",
+                    "hr": "Sveta tri kralja",
+                    "it": "Epifania",
+                    "ja": "エピファニー",
+                    "nl": "Drie Koningen",
+                    "pl": "Święto Trzech Króli",
+                    "ro": "Bobotează",
+                    "sk": "Zjavenie Pána / Traja králi",
+                    "sv": "trettondedag jul"
+                },
+                "epiphanyEve": {
+                    "da": "helligtrekongersaften",
+                    "en": "Epiphany Eve",
+                    "sv": "trettondagsafton"
+                },
+                "familyDay": {
+                    "en": "Family Day",
+                    "fr": "Fête de la famille"
+                },
+                "fathersDay": {
+                    "da": "fars dag",
+                    "de": "Vatertag",
+                    "el": "Γιορτή του πατέρα",
+                    "en": "Father’s Day",
+                    "fr": "Fête des pères",
+                    "it": "Festa del papà",
+                    "lt": "Tėvo dieną",
+                    "nl": "Vaderdag",
+                    "pt": "Dia do Pai",
+                    "ro": "Ziua Tatălui",
+                    "sk": "Deň otcov"
+                },
+                "firstCryOfIndependenceDay": {
+                    "en": "First Cry of Independence",
+                    "es": "Primer Grito de Independencia"
+                },
+                "goldCupParadeDay": {
+                    "en": "Gold Cup Parade Day",
+                    "fr": "Défilé de la Coupe d’or"
+                },
+                "goodFriday": {
+                    "ca": "Divendres Sant",
+                    "cs": "Velký pátek",
+                    "cy": "Gwener y Groglith",
+                    "da": "langfredag",
+                    "de": "Karfreitag",
+                    "el": "Μεγάλη Παρασκευή",
+                    "en": "Good Friday",
+                    "es": "Viernes Santo",
+                    "et": "Suur Reede",
+                    "fi": "Pitkäperjantai",
+                    "fr": "Vendredi Saint",
+                    "ga": "Aoine an Chéasta",
+                    "hu": "Nagypéntek",
+                    "it": "Venerdi Santo",
+                    "ja": "グッドフライデー",
+                    "lv": "Lielā Piektdiena",
+                    "nb": "langfredag",
+                    "nl": "Goede Vrijdag",
+                    "pl": "Wielki Piątek",
+                    "pt": "Sexta feira santa",
+                    "pt_PT": "Sexta-feira Santa",
+                    "sk": "Veľký piatok",
+                    "sv": "långfredagen"
+                },
+                "heritageDay": {
+                    "en": "Heritage Day",
+                    "fr": "Fête du patrimoine"
+                },
+                "immaculateConception": {
+                    "ca": "Immaculada Concepció",
+                    "de": "Mariä Empfängnis",
+                    "el": "Ευαγγελισμός της Θεοτόκου",
+                    "en": "Immaculate Conception",
+                    "es": "Inmaculada Concepción",
+                    "fr": "Immaculée Conception",
+                    "it": "Immacolata Concezione",
+                    "pt": "Dia da Imaculada Conceição",
+                    "sk": "Nepoškvrnené počatie Panny Márie"
+                },
+                "independenceDay": {
+                    "en": "Independence Day",
+                    "hr": "Dan neovisnosti",
+                    "sl": "Dan samostojnosti in enotnosti"
+                },
+                "independenceOfCartagenaDay": {
+                    "en": "Independence of Cartagena",
+                    "es": "Independencia de Cartagena"
+                },
+                "independenceOfCuencaDay": {
+                    "en": "Independence of Cuenca",
+                    "es": "Independencia de Cuenca"
+                },
+                "independenceOfGuayaquilDay": {
+                    "en": "Independence of Guayaquil",
+                    "es": "Independencia de Guayaquil"
+                },
+                "internationalWomensDay": {
+                    "de": "Internationaler Frauentag",
+                    "en": "International Women’s Day",
+                    "ka": "ქალთა საერთაშორისო დღე",
+                    "ko": "국제 여성의 날",
+                    "ru": "Международный женский день",
+                    "uk": "Міжнародний жіночий день",
+                    "uz_Latn": "Xotin-qizlar kuni"
+                },
+                "internationalWorkersDay": {
+                    "bg": "Ден на труда и на международната работническа солидарност",
+                    "bs_Latn": "Praznik rada",
+                    "ca": "Dia del Treball",
+                    "cs": "Svátek práce",
+                    "da": "første maj",
+                    "de": "Tag der Arbeit",
+                    "de_AT": "Staatsfeiertag",
+                    "el": "Εργατική Πρωτομαγιά",
+                    "en_KE": "Labour Day",
+                    "en_US": "International Workers’ Day",
+                    "en_ZA": "Workers’ Day",
+                    "es": "Día del Trabajador",
+                    "et": "Kevadpüha",
+                    "fi": "Vappu",
+                    "fr": "Fête du Travail",
+                    "hr": "Praznik rada",
+                    "hu": "A munka ünnepe",
+                    "it": "Festa del Lavoro",
+                    "it_CH": "Festa dei lavoratori",
+                    "ja": "労働の日",
+                    "ko": "노동절",
+                    "lt": "Tarptautinė darbo diena",
+                    "lv": "Darba svētki",
+                    "nb": "arbeidernes dag",
+                    "nl": "Dag van de arbeid",
+                    "pl": "Święto Pracy",
+                    "pt": "Dia internacional do trabalhador",
+                    "pt_PT": "Dia do Trabalhador",
+                    "ro": "Ziua internațională a muncii",
+                    "ru": "День международной солидарности трудящихся",
+                    "sk": "Sviatok práce",
+                    "sl": "Praznik dela",
+                    "sv": "första maj",
+                    "uk": "День міжнародної солідарності трудящих"
+                },
+                "islanderDay": {
+                    "en": "Islander Day",
+                    "fr": "Fête des Insulaires"
+                },
+                "labourDay": {
+                    "en": "Labour Day",
+                    "en_US": "Labor Day",
+                    "fr": "Fête du travail",
+                    "ja": "労働の日",
+                    "ko": "노동절",
+                    "nl": "Dag van de arbeid",
+                    "sk": "Sviatok práce",
+                    "sl": "Praznik dela (2. dan)",
+                    "tr": "Emek ve Dayanışma Günü"
+                },
+                "louisRielDay": {
+                    "en": "Louis Riel Day",
+                    "fr": "Journée Louis Riel"
+                },
+                "matariki": {
+                    "en": "Matariki"
+                },
+                "maundyThursday": {
+                    "ca": "dijous Sant",
+                    "da": "skærtorsdag",
+                    "el": "Μεγάλη Πέμπτη",
+                    "en": "Maundy Thursday",
+                    "es": "Jueves Santo",
+                    "nb": "skjærtorsdag"
+                },
+                "monarchsBirthday": {
+                    "da": "Dronningens fødselsdag",
+                    "en": "Monarch’s Birthday",
+                    "fr": "Anniversaire officiel de la reine",
+                    "pt": "Aniversário da Rainha",
+                    "ru": "Официальный день рождения королевы"
+                },
+                "mothersDay": {
+                    "da": "mors dag",
+                    "de": "Muttertag",
+                    "el": "Ημέρα της μητέρας",
+                    "en": "Mother’s Day",
+                    "fr": "Fête des mères",
+                    "it": "Festa della mamma",
+                    "ka": "დედის დღე",
+                    "lt": "Motinos dieną",
+                    "lv": "Mātes dienu",
+                    "nl": "Moederdag",
+                    "pt": "Dia da Mãe",
+                    "ro": "Ziua Mamei",
+                    "sk": "Deň matiek"
+                },
+                "natalHoliday": {
+                    "en": "Natal Holiday",
+                    "fr": "Jour de la Fondation"
+                },
+                "nationalIndigenousPeoplesDay": {
+                    "en": "National Indigenous Peoples Day",
+                    "fr": "Journée nationale des peuples autochtones"
+                },
+                "nationalPatriotsDay": {
+                    "en": "National Patriot’s Day",
+                    "fr": "Journée nationale des patriotes"
+                },
+                "newYearsDay": {
+                    "bg": "Нова година",
+                    "bs_Latn": "Nova godina",
+                    "ca": "Cap d’any",
+                    "cs": "Nový rok",
+                    "cy": "Dydd Calan",
+                    "da": "nytårsdag",
+                    "de": "Neujahr",
+                    "el": "Πρωτοχρονιά",
+                    "en": "New Year’s Day",
+                    "es": "Año Nuevo",
+                    "et": "Uusaasta",
+                    "fi": "Uudenvuodenpäivä",
+                    "fr": "Jour de l’An",
+                    "fr_BE": "Nouvel An",
+                    "fr_CH": "Nouvel An",
+                    "ga": "Lá Caille",
+                    "hr": "Nova godina",
+                    "hu": "Újév",
+                    "it": "Capodanno",
+                    "ja": "元日",
+                    "ka": "ახალი წელი",
+                    "ko": "새해",
+                    "lt": "Naujųjų metų diena",
+                    "lv": "Jaunais Gads",
+                    "nb": "første nyttårsdag",
+                    "nl": "Nieuwjaar",
+                    "pl": "Nowy Rok",
+                    "pt": "Ano novo",
+                    "pt_PT": "Dia de Ano Novo",
+                    "ro": "Anul Nou",
+                    "ru": "Новый год",
+                    "sk": "Nový rok",
+                    "sl": "Novo leto",
+                    "sv": "nyårsdagen",
+                    "tr": "Yılbaşı",
+                    "uk": "Новий Рік",
+                    "uz_Latn": "Yangi yil"
+                },
+                "newYearsEve": {
+                    "da": "nytårsaften",
+                    "de": "Silvester",
+                    "en": "New Year’s Eve",
+                    "ko": "신년전야",
+                    "lv": "Vecgada vakars",
+                    "sv": "nyårsafton"
+                },
+                "novaScotiaHeritageDay": {
+                    "en": "Nova Scotia Heritage Day",
+                    "fr": "Journée du patrimoine de la Nouvelle-Écosse"
+                },
+                "orangemensDay": {
+                    "en": "Orangemen’s Day",
+                    "fr": "Fête des orangistes"
+                },
+                "pentecost": {
+                    "da": "pinsedag",
+                    "de": "Pfingstsonntag",
+                    "de_AT": "Pfingsten",
+                    "de_CH": "Pfingsten",
+                    "el": "Πεντηκοστή",
+                    "en": "Whitsunday",
+                    "et": "Nelipühade 1. püha",
+                    "fi": "Helluntaipäivä",
+                    "fr": "Pentecôte",
+                    "ga": "Domhnach Cincíse",
+                    "hu": "Pünkösd",
+                    "it": "Pentecoste",
+                    "lv": "Vasarsvētkus",
+                    "nb": "første pinsedag",
+                    "nl": "eerste pinksterdag",
+                    "pl": "Zielone Świątki",
+                    "ro": "Rusaliile",
+                    "ru": "Троица",
+                    "sl": "Binkoštna nedelja",
+                    "sv": "pingstdagen",
+                    "uk": "Трійця"
+                },
+                "pentecostMonday": {
+                    "ca": "Dilluns de Pentecosta",
+                    "da": "2. pinsedag",
+                    "de": "Pfingstmontag",
+                    "el": "Αγίου Πνεύματος",
+                    "en": "Whitmonday",
+                    "fr": "Lundi de Pentecôte",
+                    "ga": "Luan Cincíse",
+                    "hu": "Pünkösdhétfő",
+                    "it": "Lunedi di Pentecoste",
+                    "nb": "andre pinsedag",
+                    "nl": "tweede pinksterdag",
+                    "nl_BE": "pinkstermaandag",
+                    "ro": "A doua zi de Rusalii"
+                },
+                "plebisciteDay": {
+                    "de_AT": "Tag der Volksabstimmung",
+                    "en": "Plebiscite Day"
+                },
+                "portugalDay": {
+                    "en": "Portugal Day",
+                    "pt": "Dia de Portugal"
+                },
+                "portugueseRepublicDay": {
+                    "en": "Implantation of the Portuguese Republic",
+                    "pt": "Implantação da República Portuguesa"
+                },
+                "preserenDay": {
+                    "en": "Prešeren Day, Slovenian Cultural Holiday",
+                    "sl": "Prešernov dan, slovenski kulturni praznik"
+                },
+                "queensBirthday": {
+                    "da": "Dronningens fødselsdag",
+                    "en": "Queen’s Birthday",
+                    "fr": "Anniversaire officiel de la reine",
+                    "pt": "Aniversário da Rainha",
+                    "ru": "Официальный день рождения королевы"
+                },
+                "reformationDay": {
+                    "de": "Reformationstag",
+                    "en": "Reformation Day",
+                    "sl": "Dan reformacije"
+                },
+                "remembranceDay": {
+                    "en": "Remembrance Day",
+                    "fr": "Jour du souvenir",
+                    "sl": "Dan spomina na mrtve"
+                },
+                "restorationOfIndependence": {
+                    "en": "Restoration of Independence",
+                    "pt": "Restauração da Independência"
+                },
+                "sacredHeartDay": {
+                    "en": "Sacred Heart of Jesus",
+                    "es": "Sagrado Corazón de Jesús",
+                    "fr": "Sacré-Cœur de Jésus",
+                    "it": "Sacro Cuore di Gesù",
+                    "pt": "Sagrado Coração de Jesus"
+                },
+                "saintJeanBaptisteDay": {
+                    "en": "Saint-Jean-Baptiste Day",
+                    "fr": "Fête de la Saint-Jean-Baptiste"
+                },
+                "saintsPeterAndPaulDay": {
+                    "en": "Saints Peter and Paul Day",
+                    "es": "San Pedro y San Pablo",
+                    "fr": "Saints Pierre et Paul",
+                    "it": "Santi Pietro e Paolo",
+                    "pt": "São Pedro e São Paulo"
+                },
+                "saskatchewanDay": {
+                    "en": "Saskatchewan Day",
+                    "fr": "Jour Saskatchewan"
+                },
+                "secondChristmasDay": {
+                    "bg": "Втори ден на Коледа",
+                    "cs": "2. svátek vánoční",
+                    "da": "2. juledag",
+                    "de": "2. Weihnachtsfeiertag",
+                    "de_AT": "Stefanitag",
+                    "el": "Σύναξις Υπεραγίας Θεοτόκου Μαρίας",
+                    "en": "Boxing Day",
+                    "en_US": "Second Christmas Day",
+                    "en_ZA": "Day of Goodwill",
+                    "et": "Teine Jõulupüha",
+                    "fi": "2. joulupäivä",
+                    "fr": "Saint-Étienne",
+                    "fr_CA": "Lendemain de Noël",
+                    "fr_LU": "Deuxième jour de Noël",
+                    "hu": "Karácsony másnapja",
+                    "ko": "성탄절 연휴",
+                    "lt": "Kalėdos (antra diena)",
+                    "lv": "Otrie Ziemassvētki",
+                    "nb": "andre juledag",
+                    "nl": "tweede kerstdag",
+                    "pl": "drugi dzień Bożego Narodzenia",
+                    "ro": "A doua zi de Crăciun",
+                    "sk": "Druhý sviatok vianočný",
+                    "sv": "annandag jul"
+                },
+                "secondNewYearsDay": {
+                    "da": "2. nytårsdag",
+                    "en": "2nd January",
+                    "sl": "Novo leto (2. dan)"
+                },
+                "stAndrewsDay": {
+                    "en": "St. Andrew’s Day",
+                    "ro": "Sfântul Andrei"
+                },
+                "stDavidsDay": {
+                    "cy": "Dydd Gŵyl Dewi",
+                    "en": "St. David’s Day"
+                },
+                "stFloriansDay": {
+                    "de_AT": "Florian",
+                    "en": "Saint Florian’s Day"
+                },
+                "stGeorgesDay": {
+                    "bg": "Гергьовден, ден на храбростта и Българската армия",
+                    "ca": "Sant Jordi",
+                    "el": "Αγίου Γεωργίου",
+                    "en": "St. George’s Day",
+                    "es": "San Jorge"
+                },
+                "stJohnsDay": {
+                    "ca": "Sant Joan",
+                    "da": "sankthansaften",
+                    "el": "Σύναξις Προφήτου Προδρόμου και Βαπτιστού Ιωάννου",
+                    "en": "St. John’s Day",
+                    "es": "Sant Joan",
+                    "et": "Jaanipäev",
+                    "fi": "Juhannuspäivä",
+                    "lt": "Rasos ir Joninių diena",
+                    "lv": "Jāņi",
+                    "ro": "Sfântul Ioan Botezătorul",
+                    "sv": "midsommardagen"
+                },
+                "stJohnsEve": {
+                    "da": "sankthansaften",
+                    "en": "St. John’s Eve",
+                    "sv": "midsommarafton"
+                },
+                "stJosephsDay": {
+                    "ca": "Sant Josep",
+                    "de": "Josephstag",
+                    "en": "St. Joseph’s Day",
+                    "es": "San José",
+                    "fr": "Saint-Joseph",
+                    "it": "San Giuseppe"
+                },
+                "stLeopoldsDay": {
+                    "de_AT": "Leopold",
+                    "en": "Saint Leopold’s Day"
+                },
+                "stMartinsDay": {
+                    "de_AT": "Martin",
+                    "en": "St. Martin’s Day",
+                    "nl": "Sint Maarten"
+                },
+                "stRupertsDay": {
+                    "de_AT": "Rupert",
+                    "en": "Saint Rupert’s Day"
+                },
+                "stStephensDay": {
+                    "ca": "Sant Esteve",
+                    "cy": "Gŵyl San Steffan",
+                    "de": "Stephanstag",
+                    "en": "St. Stephen’s Day",
+                    "es": "Sant Esteve",
+                    "fr": "Saint-Étienne",
+                    "ga": "Lá Fhéile Stiofáin",
+                    "hr": "Sveti Stjepan",
+                    "it": "Santo Stefano"
+                },
+                "statehoodDay": {
+                    "en": "Statehood Day",
+                    "hr": "Dan državnosti",
+                    "sl": "Dan državnosti"
+                },
+                "substituteHoliday": {
+                    "da": "{0} (erstatning)",
+                    "en": "{0} (substitute day)",
+                    "en_CA": "{0} observed",
+                    "en_US": "{0} observed",
+                    "ja": "振替休日 ({0})",
+                    "ko": "대체공휴일",
+                    "uz_Latn": "{0} (koʻchirilgan dam olish kuni)"
+                },
+                "summerTime": {
+                    "da": "sommertid starter",
+                    "en": "Summertime",
+                    "ko": "서머타임",
+                    "nl": "zomertijd"
+                },
+                "terryFoxDay": {
+                    "en": "Terry Fox Day",
+                    "fr": "Journée Terry Fox"
+                },
+                "thanksgivingDay": {
+                    "en": "Thanksgiving",
+                    "fr": "Action de grâce"
+                },
+                "truthAndReconciliationDay": {
+                    "en": "National Day For Truth And Reconciliation",
+                    "fr": "Journée nationale de la vérité et de la réconciliation"
+                },
+                "uprisingAgainstOccupation": {
+                    "en": "Day of Uprising Against Occupation",
+                    "sl": "Dan upora proti okupatorju"
+                },
+                "valentinesDay": {
+                    "ca": "Dia de Sant Valentí",
+                    "de": "Valentinstag",
+                    "el": "Αγίου Βαλεντίνου",
+                    "en": "Valentine’s Day",
+                    "es": "San Valentín",
+                    "fr": "Saint-Valentin",
+                    "it": "San Valentino",
+                    "ja": "バレンタイン·デー",
+                    "ko": "발렌타인 데이",
+                    "nl": "Valentijnsdag",
+                    "pl": "Walentynki",
+                    "pt": "Dia dos Namorados"
+                },
+                "victoriaDay": {
+                    "en": "Victoria Day",
+                    "fr": "Fête de la Reine"
+                },
+                "victoryInEuropeDay": {
+                    "cs": "Den vítězství",
+                    "en": "Victory in Europe Day",
+                    "fr": "Victoire 1945",
+                    "sk": "Deň víťazstva nad fašizmom"
+                },
+                "waitangiDay": {
+                    "en": "Waitangi Day"
+                },
+                "walpurgisEve": {
+                    "en": "Walpurgis Night",
+                    "sv": "valborgsmässoafton"
+                },
+                "winterTime": {
+                    "da": "sommertid slutter",
+                    "en": "Wintertime",
+                    "nl": "wintertijd"
+                },
+                "worldAnimalDay": {
+                    "en": "World Animal Day",
+                    "nl": "Werelddierendag"
+                },
+                "yukonHeritageDay": {
+                    "en": "Yukon Heritage Day",
+                    "fr": "Journée du patrimoine du Yukon"
+                }
+            }
+        },
+        {
+            "id": "tr-be-2026",
+            "kind": "provider_translations",
+            "provider": "Belgium",
+            "year": 2026,
+            "locales": {
+                "en": {
+                    "newYearsDay": "New Year’s Day",
+                    "easter": "Easter Sunday",
+                    "easterMonday": "Easter Monday",
+                    "internationalWorkersDay": "International Workers’ Day",
+                    "ascensionDay": "Ascension Day",
+                    "pentecost": "Whitsunday",
+                    "pentecostMonday": "Whitmonday",
+                    "nationalDay": "Belgian National Day",
+                    "assumptionOfMary": "Assumption of Mary",
+                    "allSaintsDay": "All Saints’ Day",
+                    "armisticeDay": "Armistice Day",
+                    "christmasDay": "Christmas Day"
+                },
+                "en_US": {
+                    "newYearsDay": "New Year’s Day",
+                    "easter": "Easter Sunday",
+                    "easterMonday": "Easter Monday",
+                    "internationalWorkersDay": "International Workers’ Day",
+                    "ascensionDay": "Ascension Day",
+                    "pentecost": "Whitsunday",
+                    "pentecostMonday": "Whitmonday",
+                    "nationalDay": "Belgian National Day",
+                    "assumptionOfMary": "Assumption of Mary",
+                    "allSaintsDay": "All Saints’ Day",
+                    "armisticeDay": "Armistice Day",
+                    "christmasDay": "Christmas"
+                },
+                "nl": {
+                    "newYearsDay": "Nieuwjaar",
+                    "easter": "eerste paasdag",
+                    "easterMonday": "tweede paasdag",
+                    "internationalWorkersDay": "Dag van de arbeid",
+                    "ascensionDay": "Hemelvaart",
+                    "pentecost": "eerste pinksterdag",
+                    "pentecostMonday": "tweede pinksterdag",
+                    "nationalDay": "Nationale feestdag",
+                    "assumptionOfMary": "Onze Lieve Vrouw hemelvaart",
+                    "allSaintsDay": "Allerheiligen",
+                    "armisticeDay": "Wapenstilstand",
+                    "christmasDay": "eerste kerstdag"
+                },
+                "nl_BE": {
+                    "newYearsDay": "Nieuwjaar",
+                    "easter": "eerste paasdag",
+                    "easterMonday": "paasmaandag",
+                    "internationalWorkersDay": "Dag van de arbeid",
+                    "ascensionDay": "Hemelvaart",
+                    "pentecost": "eerste pinksterdag",
+                    "pentecostMonday": "pinkstermaandag",
+                    "nationalDay": "Nationale feestdag",
+                    "assumptionOfMary": "Onze Lieve Vrouw hemelvaart",
+                    "allSaintsDay": "Allerheiligen",
+                    "armisticeDay": "Wapenstilstand",
+                    "christmasDay": "Kerstmis"
+                },
+                "fr": {
+                    "newYearsDay": "Jour de l’An",
+                    "easter": "Pâques",
+                    "easterMonday": "Lundi de Pâques",
+                    "internationalWorkersDay": "Fête du Travail",
+                    "ascensionDay": "Ascension",
+                    "pentecost": "Pentecôte",
+                    "pentecostMonday": "Lundi de Pentecôte",
+                    "nationalDay": "Fête nationale",
+                    "assumptionOfMary": "Assomption",
+                    "allSaintsDay": "Toussaint",
+                    "armisticeDay": "Armistice",
+                    "christmasDay": "Noël"
+                },
+                "fr_BE": {
+                    "newYearsDay": "Nouvel An",
+                    "easter": "Pâques",
+                    "easterMonday": "Lundi de Pâques",
+                    "internationalWorkersDay": "Fête du Travail",
+                    "ascensionDay": "Ascension",
+                    "pentecost": "Pentecôte",
+                    "pentecostMonday": "Lundi de Pentecôte",
+                    "nationalDay": "Fête nationale",
+                    "assumptionOfMary": "Assomption",
+                    "allSaintsDay": "La Toussaint",
+                    "armisticeDay": "Armistice",
+                    "christmasDay": "Noël"
+                },
+                "de": {
+                    "newYearsDay": "Neujahr",
+                    "easter": "Ostersonntag",
+                    "easterMonday": "Ostermontag",
+                    "internationalWorkersDay": "Tag der Arbeit",
+                    "ascensionDay": "Christi Himmelfahrt",
+                    "pentecost": "Pfingstsonntag",
+                    "pentecostMonday": "Pfingstmontag",
+                    "nationalDay": "Nationalfeiertag",
+                    "assumptionOfMary": "Mariä Himmelfahrt",
+                    "allSaintsDay": "Allerheiligen",
+                    "armisticeDay": "Armistice Day",
+                    "christmasDay": "1. Weihnachtsfeiertag"
+                },
+                "de_BE": {
+                    "newYearsDay": "Neujahr",
+                    "easter": "Ostersonntag",
+                    "easterMonday": "Ostermontag",
+                    "internationalWorkersDay": "Tag der Arbeit",
+                    "ascensionDay": "Christi Himmelfahrt",
+                    "pentecost": "Pfingstsonntag",
+                    "pentecostMonday": "Pfingstmontag",
+                    "nationalDay": "Nationalfeiertag",
+                    "assumptionOfMary": "Mariä Himmelfahrt",
+                    "allSaintsDay": "Allerheiligen",
+                    "armisticeDay": "Armistice Day",
+                    "christmasDay": "1. Weihnachtsfeiertag"
+                }
+            }
+        },
+        {
+            "id": "tr-ch-2026",
+            "kind": "provider_translations",
+            "provider": "Switzerland",
+            "year": 2026,
+            "locales": {
+                "en_US": {
+                    "swissNationalDay": "National Day"
+                },
+                "de_CH": {
+                    "swissNationalDay": "Bundesfeiertag"
+                },
+                "fr_CH": {
+                    "swissNationalDay": "Jour de la fête nationale"
+                },
+                "it_CH": {
+                    "swissNationalDay": "Giorno festivo federale"
+                },
+                "rm_CH": {
+                    "swissNationalDay": "Fiasta naziunala"
+                }
+            }
+        },
+        {
+            "id": "tr-es-ct-2026",
+            "kind": "provider_translations",
+            "provider": "Spain/Catalonia",
+            "year": 2026,
+            "locales": {
+                "en_US": {
+                    "newYearsDay": "New Year’s Day",
+                    "epiphany": "Epiphany",
+                    "valentinesDay": "Valentine’s Day",
+                    "goodFriday": "Good Friday",
+                    "easter": "Easter Sunday",
+                    "easterMonday": "Easter Monday",
+                    "internationalWorkersDay": "International Workers’ Day",
+                    "stJohnsDay": "St. John’s Day",
+                    "assumptionOfMary": "Assumption of Mary",
+                    "nationalCataloniaDay": "nationalCataloniaDay",
+                    "nationalDay": "nationalDay",
+                    "allSaintsDay": "All Saints’ Day",
+                    "constitutionDay": "constitutionDay",
+                    "immaculateConception": "Immaculate Conception",
+                    "christmasDay": "Christmas",
+                    "stStephensDay": "St. Stephen’s Day"
+                },
+                "es_ES": {
+                    "newYearsDay": "Año Nuevo",
+                    "epiphany": "Día de Reyes",
+                    "valentinesDay": "San Valentín",
+                    "goodFriday": "Viernes Santo",
+                    "easter": "Pascua de Resurrección",
+                    "easterMonday": "Lunes de Pascua",
+                    "internationalWorkersDay": "Día del Trabajador",
+                    "stJohnsDay": "Sant Joan",
+                    "assumptionOfMary": "Asunción de la Virgen María",
+                    "nationalCataloniaDay": "Diada Nacional de Cataluña",
+                    "nationalDay": "Fiesta Nacional de España",
+                    "allSaintsDay": "Día de todos los Santos",
+                    "constitutionDay": "Día de la Constitución",
+                    "immaculateConception": "Inmaculada Concepción",
+                    "christmasDay": "Navidad",
+                    "stStephensDay": "Sant Esteve"
+                },
+                "ca_ES": {
+                    "newYearsDay": "Cap d’any",
+                    "epiphany": "Epifania",
+                    "valentinesDay": "Dia de Sant Valentí",
+                    "goodFriday": "Divendres Sant",
+                    "easter": "Pasqua",
+                    "easterMonday": "dilluns de Pasqua",
+                    "internationalWorkersDay": "Dia del Treball",
+                    "stJohnsDay": "Sant Joan",
+                    "assumptionOfMary": "l’Assumpció",
+                    "nationalCataloniaDay": "Diada Nacional de Catalunya",
+                    "nationalDay": "Festa Nacional d’Espanya",
+                    "allSaintsDay": "Dia de Tots Sants",
+                    "constitutionDay": "Dia de la Constitució",
+                    "immaculateConception": "Immaculada Concepció",
+                    "christmasDay": "Nadal",
+                    "stStephensDay": "Sant Esteve"
+                },
+                "ca_ES_VALENCIA": {
+                    "newYearsDay": "Cap d’any",
+                    "epiphany": "Epifania",
+                    "valentinesDay": "Dia de Sant Valentí",
+                    "goodFriday": "Divendres Sant",
+                    "easter": "Pasqua",
+                    "easterMonday": "dilluns de Pasqua",
+                    "internationalWorkersDay": "Dia del Treball",
+                    "stJohnsDay": "Sant Joan",
+                    "assumptionOfMary": "l’Assumpció",
+                    "nationalCataloniaDay": "Diada Nacional de Catalunya",
+                    "nationalDay": "Festa Nacional d’Espanya",
+                    "allSaintsDay": "Dia de Tots Sants",
+                    "constitutionDay": "Dia de la Constitució",
+                    "immaculateConception": "Immaculada Concepció",
+                    "christmasDay": "Nadal",
+                    "stStephensDay": "Sant Esteve"
+                }
+            }
+        },
+        {
+            "id": "tr-ca-qc-2026",
+            "kind": "provider_translations",
+            "provider": "Canada/Quebec",
+            "year": 2026,
+            "locales": {
+                "en_CA": {
+                    "newYearsDay": "New Year’s Day",
+                    "goodFriday": "Good Friday",
+                    "easterMonday": "Easter Monday",
+                    "victoriaDay": "Victoria Day",
+                    "nationalPatriotsDay": "National Patriot’s Day",
+                    "saintJeanBaptisteDay": "Saint-Jean-Baptiste Day",
+                    "canadaDay": "Canada Day",
+                    "labourDay": "Labour Day",
+                    "truthAndReconciliationDay": "National Day For Truth And Reconciliation",
+                    "thanksgivingDay": "Thanksgiving",
+                    "remembranceDay": "Remembrance Day",
+                    "christmasDay": "Christmas Day",
+                    "boxingDay": "Boxing Day"
+                },
+                "fr_CA": {
+                    "newYearsDay": "Jour de l’An",
+                    "goodFriday": "Vendredi Saint",
+                    "easterMonday": "Lundi de Pâques",
+                    "victoriaDay": "Fête de la Reine",
+                    "nationalPatriotsDay": "Journée nationale des patriotes",
+                    "saintJeanBaptisteDay": "Fête de la Saint-Jean-Baptiste",
+                    "canadaDay": "Fête du Canada",
+                    "labourDay": "Fête du travail",
+                    "truthAndReconciliationDay": "Journée nationale de la vérité et de la réconciliation",
+                    "thanksgivingDay": "Action de grâce",
+                    "remembranceDay": "Jour du souvenir",
+                    "christmasDay": "Noël",
+                    "boxingDay": "Lendemain de Noël"
+                }
+            }
+        },
+        {
+            "id": "tr-jp-2026",
+            "kind": "provider_translations",
+            "provider": "Japan",
+            "year": 2026,
+            "locales": {
+                "en_US": {
+                    "newYearsDay": "New Year’s Day",
+                    "comingOfAgeDay": "Coming of Age Day",
+                    "nationalFoundationDay": "National Foundation Day",
+                    "emperorsBirthday": "Emperor’s Birthday",
+                    "vernalEquinoxDay": "Vernal Equinox Day",
+                    "showaDay": "Showa Day",
+                    "constitutionMemorialDay": "Constitution Memorial Day",
+                    "greeneryDay": "Greenery Day",
+                    "childrensDay": "Children’s Day",
+                    "substituteHoliday:constitutionMemorialDay": "Constitution Memorial Day observed",
+                    "marineDay": "Marine Day",
+                    "mountainDay": "Mountain Day",
+                    "respectfortheAgedDay": "Respect for the Aged Day",
+                    "bridgeDay1": "Bridge Public holiday",
+                    "autumnalEquinoxDay": "Autumnal Equinox Day",
+                    "sportsDay": "Sports Day",
+                    "cultureDay": "Culture Day",
+                    "laborThanksgivingDay": "Labor Thanksgiving Day"
+                },
+                "ja_JP": {
+                    "newYearsDay": "元日",
+                    "comingOfAgeDay": "成人の日",
+                    "nationalFoundationDay": "建国記念の日",
+                    "emperorsBirthday": "天皇誕生日",
+                    "vernalEquinoxDay": "春分の日",
+                    "showaDay": "昭和の日",
+                    "constitutionMemorialDay": "憲法記念日",
+                    "greeneryDay": "みどりの日",
+                    "childrensDay": "こどもの日",
+                    "substituteHoliday:constitutionMemorialDay": "振替休日 (憲法記念日)",
+                    "marineDay": "海の日",
+                    "mountainDay": "山の日",
+                    "respectfortheAgedDay": "敬老の日",
+                    "bridgeDay1": "国民の休日",
+                    "autumnalEquinoxDay": "秋分の日",
+                    "sportsDay": "スポーツの日",
+                    "cultureDay": "文化の日",
+                    "laborThanksgivingDay": "勤労感謝の日"
+                }
+            }
+        },
+        {
+            "id": "tr-kr-1960",
+            "kind": "provider_translations",
+            "provider": "SouthKorea",
+            "year": 1960,
+            "locales": {
+                "en_US": {
+                    "newYearsDay": "New Year’s Day",
+                    "dayAfterNewYearsDay": "Day after New Year’s Day",
+                    "twoDaysLaterNewYearsDay": "Two Days Later New Year’s Day",
+                    "independenceMovementDay": "Independence Movement Day",
+                    "arborDay": "Arbor Day",
+                    "memorialDay": "Memorial Day",
+                    "constitutionDay": "Constitution Day",
+                    "substituteHoliday:constitutionDay": "Constitution Day observed",
+                    "liberationDay": "Liberation Day",
+                    "nationalFoundationDay": "National Foundation Day",
+                    "chuseok": "Chuseok",
+                    "hangulDay": "Hangul Day",
+                    "substituteHoliday:hangulDay": "Hangul Day observed",
+                    "unitedNationsDay": "United Nations Day",
+                    "christmasDay": "Christmas",
+                    "substituteHoliday:christmasDay": "Christmas observed"
+                },
+                "ko_KR": {
+                    "newYearsDay": "새해",
+                    "dayAfterNewYearsDay": "새해 연휴",
+                    "twoDaysLaterNewYearsDay": "새해 연휴",
+                    "independenceMovementDay": "삼일절",
+                    "arborDay": "사방의 날",
+                    "memorialDay": "현충일",
+                    "constitutionDay": "제헌절",
+                    "substituteHoliday:constitutionDay": "대체공휴일",
+                    "liberationDay": "광복절",
+                    "nationalFoundationDay": "개천절",
+                    "chuseok": "추석",
+                    "hangulDay": "한글날",
+                    "substituteHoliday:hangulDay": "대체공휴일",
+                    "unitedNationsDay": "유엔의 날",
+                    "christmasDay": "기독탄신일",
+                    "substituteHoliday:christmasDay": "대체공휴일"
+                }
+            }
+        },
+        {
+            "id": "tr-kr-1986",
+            "kind": "provider_translations",
+            "provider": "SouthKorea",
+            "year": 1986,
+            "locales": {
+                "en_US": {
+                    "newYearsDay": "New Year’s Day",
+                    "dayAfterNewYearsDay": "Day after New Year’s Day",
+                    "twoDaysLaterNewYearsDay": "Two Days Later New Year’s Day",
+                    "seollal": "Seollal",
+                    "independenceMovementDay": "Independence Movement Day",
+                    "arborDay": "Arbor Day",
+                    "childrensDay": "Children’s Day",
+                    "buddhasBirthday": "Buddha’s Birthday",
+                    "memorialDay": "Memorial Day",
+                    "constitutionDay": "Constitution Day",
+                    "liberationDay": "Liberation Day",
+                    "chuseok": "Chuseok",
+                    "dayAfterChuseok": "Day after Chuseok",
+                    "armedForcesDay": "Armed Forces Day",
+                    "nationalFoundationDay": "National Foundation Day",
+                    "hangulDay": "Hangul Day",
+                    "christmasDay": "Christmas"
+                },
+                "ko_KR": {
+                    "newYearsDay": "새해",
+                    "dayAfterNewYearsDay": "새해 연휴",
+                    "twoDaysLaterNewYearsDay": "새해 연휴",
+                    "seollal": "민속의 날",
+                    "independenceMovementDay": "삼일절",
+                    "arborDay": "식목일",
+                    "childrensDay": "어린이날",
+                    "buddhasBirthday": "석가탄신일",
+                    "memorialDay": "현충일",
+                    "constitutionDay": "제헌절",
+                    "liberationDay": "광복절",
+                    "chuseok": "추석",
+                    "dayAfterChuseok": "추석 연휴",
+                    "armedForcesDay": "국군의 날",
+                    "nationalFoundationDay": "개천절",
+                    "hangulDay": "한글날",
+                    "christmasDay": "기독탄신일"
+                }
+            }
+        },
+        {
+            "id": "tr-kr-2017",
+            "kind": "provider_translations",
+            "provider": "SouthKorea",
+            "year": 2017,
+            "locales": {
+                "en_US": {
+                    "newYearsDay": "New Year’s Day",
+                    "dayBeforeSeollal": "Day before Seollal",
+                    "seollal": "Seollal",
+                    "dayAfterSeollal": "Day after Seollal",
+                    "substituteHoliday:dayAfterSeollal": "Day after Seollal observed",
+                    "independenceMovementDay": "Independence Movement Day",
+                    "buddhasBirthday": "Buddha’s Birthday",
+                    "childrensDay": "Children’s Day",
+                    "memorialDay": "Memorial Day",
+                    "liberationDay": "Liberation Day",
+                    "dayBeforeChuseok": "Day before Chuseok",
+                    "nationalFoundationDay": "National Foundation Day",
+                    "chuseok": "Chuseok",
+                    "dayAfterChuseok": "Day after Chuseok",
+                    "substituteHoliday:dayBeforeChuseok": "Day before Chuseok observed",
+                    "hangulDay": "Hangul Day",
+                    "christmasDay": "Christmas"
+                },
+                "ko_KR": {
+                    "newYearsDay": "새해",
+                    "dayBeforeSeollal": "설날 연휴",
+                    "seollal": "설날",
+                    "dayAfterSeollal": "설날 연휴",
+                    "substituteHoliday:dayAfterSeollal": "대체공휴일",
+                    "independenceMovementDay": "삼일절",
+                    "buddhasBirthday": "석가탄신일",
+                    "childrensDay": "어린이날",
+                    "memorialDay": "현충일",
+                    "liberationDay": "광복절",
+                    "dayBeforeChuseok": "추석 연휴",
+                    "nationalFoundationDay": "개천절",
+                    "chuseok": "추석",
+                    "dayAfterChuseok": "추석 연휴",
+                    "substituteHoliday:dayBeforeChuseok": "대체공휴일",
+                    "hangulDay": "한글날",
+                    "christmasDay": "기독탄신일"
+                }
+            }
+        },
+        {
+            "id": "tr-kr-2018",
+            "kind": "provider_translations",
+            "provider": "SouthKorea",
+            "year": 2018,
+            "locales": {
+                "en_US": {
+                    "newYearsDay": "New Year’s Day",
+                    "dayBeforeSeollal": "Day before Seollal",
+                    "seollal": "Seollal",
+                    "dayAfterSeollal": "Day after Seollal",
+                    "independenceMovementDay": "Independence Movement Day",
+                    "childrensDay": "Children’s Day",
+                    "substituteHoliday:childrensDay": "Children’s Day observed",
+                    "buddhasBirthday": "Buddha’s Birthday",
+                    "memorialDay": "Memorial Day",
+                    "liberationDay": "Liberation Day",
+                    "dayBeforeChuseok": "Day before Chuseok",
+                    "chuseok": "Chuseok",
+                    "dayAfterChuseok": "Day after Chuseok",
+                    "substituteHoliday:dayBeforeChuseok": "Day before Chuseok observed",
+                    "nationalFoundationDay": "National Foundation Day",
+                    "hangulDay": "Hangul Day",
+                    "christmasDay": "Christmas"
+                },
+                "ko_KR": {
+                    "newYearsDay": "새해",
+                    "dayBeforeSeollal": "설날 연휴",
+                    "seollal": "설날",
+                    "dayAfterSeollal": "설날 연휴",
+                    "independenceMovementDay": "삼일절",
+                    "childrensDay": "어린이날",
+                    "substituteHoliday:childrensDay": "대체공휴일",
+                    "buddhasBirthday": "부처님오신날",
+                    "memorialDay": "현충일",
+                    "liberationDay": "광복절",
+                    "dayBeforeChuseok": "추석 연휴",
+                    "chuseok": "추석",
+                    "dayAfterChuseok": "추석 연휴",
+                    "substituteHoliday:dayBeforeChuseok": "대체공휴일",
+                    "nationalFoundationDay": "개천절",
+                    "hangulDay": "한글날",
+                    "christmasDay": "기독탄신일"
+                }
+            }
+        },
+        {
+            "id": "tr-kr-2026",
+            "kind": "provider_translations",
+            "provider": "SouthKorea",
+            "year": 2026,
+            "locales": {
+                "en_US": {
+                    "newYearsDay": "New Year’s Day",
+                    "dayBeforeSeollal": "Day before Seollal",
+                    "seollal": "Seollal",
+                    "dayAfterSeollal": "Day after Seollal",
+                    "independenceMovementDay": "Independence Movement Day",
+                    "substituteHoliday:independenceMovementDay": "Independence Movement Day observed",
+                    "labourDay": "Labor Day",
+                    "childrensDay": "Children’s Day",
+                    "buddhasBirthday": "Buddha’s Birthday",
+                    "substituteHoliday:buddhasBirthday": "Buddha’s Birthday observed",
+                    "memorialDay": "Memorial Day",
+                    "constitutionDay": "Constitution Day",
+                    "liberationDay": "Liberation Day",
+                    "substituteHoliday:liberationDay": "Liberation Day observed",
+                    "dayBeforeChuseok": "Day before Chuseok",
+                    "chuseok": "Chuseok",
+                    "dayAfterChuseok": "Day after Chuseok",
+                    "nationalFoundationDay": "National Foundation Day",
+                    "substituteHoliday:nationalFoundationDay": "National Foundation Day observed",
+                    "hangulDay": "Hangul Day",
+                    "christmasDay": "Christmas"
+                },
+                "ko_KR": {
+                    "newYearsDay": "새해",
+                    "dayBeforeSeollal": "설날 연휴",
+                    "seollal": "설날",
+                    "dayAfterSeollal": "설날 연휴",
+                    "independenceMovementDay": "삼일절",
+                    "substituteHoliday:independenceMovementDay": "대체공휴일",
+                    "labourDay": "노동절",
+                    "childrensDay": "어린이날",
+                    "buddhasBirthday": "부처님오신날",
+                    "substituteHoliday:buddhasBirthday": "대체공휴일",
+                    "memorialDay": "현충일",
+                    "constitutionDay": "제헌절",
+                    "liberationDay": "광복절",
+                    "substituteHoliday:liberationDay": "대체공휴일",
+                    "dayBeforeChuseok": "추석 연휴",
+                    "chuseok": "추석",
+                    "dayAfterChuseok": "추석 연휴",
+                    "nationalFoundationDay": "개천절",
+                    "substituteHoliday:nationalFoundationDay": "대체공휴일",
+                    "hangulDay": "한글날",
+                    "christmasDay": "기독탄신일"
+                }
+            }
+        },
+        {
+            "id": "tr-us-2026",
+            "kind": "provider_translations",
+            "provider": "USA",
+            "year": 2026,
+            "locales": {
+                "en_US": {
+                    "newYearsDay": "New Year’s Day",
+                    "martinLutherKingDay": "Dr. Martin Luther King Jr’s Birthday",
+                    "washingtonsBirthday": "Washington’s Birthday",
+                    "memorialDay": "Memorial Day",
+                    "juneteenth": "Juneteenth",
+                    "substituteHoliday:independenceDay": "Independence Day observed",
+                    "independenceDay": "Independence Day",
+                    "labourDay": "Labor Day",
+                    "columbusDay": "Columbus Day",
+                    "veteransDay": "Veterans Day",
+                    "thanksgivingDay": "Thanksgiving Day",
+                    "christmasDay": "Christmas"
+                },
+                "nl_NL": {
+                    "newYearsDay": "Nieuwjaar",
+                    "martinLutherKingDay": "Dr. Martin Luther King Jr’s Birthday",
+                    "washingtonsBirthday": "Washington’s Birthday",
+                    "memorialDay": "Memorial Day",
+                    "juneteenth": "Juneteenth",
+                    "substituteHoliday:independenceDay": "Independence Day observed",
+                    "independenceDay": "Independence Day",
+                    "labourDay": "Dag van de arbeid",
+                    "columbusDay": "Columbus Day",
+                    "veteransDay": "Veterans Day",
+                    "thanksgivingDay": "Thanksgiving Day",
+                    "christmasDay": "eerste kerstdag"
+                },
+                "fr_FR": {
+                    "newYearsDay": "Jour de l’An",
+                    "martinLutherKingDay": "Dr. Martin Luther King Jr’s Birthday",
+                    "washingtonsBirthday": "Washington’s Birthday",
+                    "memorialDay": "Memorial Day",
+                    "juneteenth": "Juneteenth",
+                    "substituteHoliday:independenceDay": "Independence Day observed",
+                    "independenceDay": "Independence Day",
+                    "labourDay": "Fête du travail",
+                    "columbusDay": "Columbus Day",
+                    "veteransDay": "Veterans Day",
+                    "thanksgivingDay": "Action de grâce",
+                    "christmasDay": "Noël"
+                },
+                "de_DE": {
+                    "newYearsDay": "Neujahr",
+                    "martinLutherKingDay": "Dr. Martin Luther King Jr’s Birthday",
+                    "washingtonsBirthday": "Washington’s Birthday",
+                    "memorialDay": "Memorial Day",
+                    "juneteenth": "Juneteenth",
+                    "substituteHoliday:independenceDay": "Independence Day observed",
+                    "independenceDay": "Independence Day",
+                    "labourDay": "Labor Day",
+                    "columbusDay": "Columbus Day",
+                    "veteransDay": "Veterans Day",
+                    "thanksgivingDay": "Thanksgiving Day",
+                    "christmasDay": "1. Weihnachtsfeiertag"
+                },
+                "ja_JP": {
+                    "newYearsDay": "元日",
+                    "martinLutherKingDay": "Dr. Martin Luther King Jr’s Birthday",
+                    "washingtonsBirthday": "Washington’s Birthday",
+                    "memorialDay": "Memorial Day",
+                    "juneteenth": "Juneteenth",
+                    "substituteHoliday:independenceDay": "振替休日 (Independence Day)",
+                    "independenceDay": "Independence Day",
+                    "labourDay": "労働の日",
+                    "columbusDay": "Columbus Day",
+                    "veteransDay": "Veterans Day",
+                    "thanksgivingDay": "Thanksgiving Day",
+                    "christmasDay": "Christmas"
+                }
+            }
+        },
+        {
+            "id": "tr-gb-2026",
+            "kind": "provider_translations",
+            "provider": "UnitedKingdom",
+            "year": 2026,
+            "locales": {
+                "en_GB": {
+                    "newYearsDay": "New Year’s Day",
+                    "motheringSunday": "Mothering Sunday",
+                    "goodFriday": "Good Friday",
+                    "mayDayBankHoliday": "May Day Bank Holiday",
+                    "springBankHoliday": "Spring Bank Holiday",
+                    "summerBankHoliday": "Summer Bank Holiday",
+                    "christmasDay": "Christmas Day",
+                    "secondChristmasDay": "Boxing Day",
+                    "substituteHoliday:secondChristmasDay": "Boxing Day (substitute day)"
+                },
+                "fr_FR": {
+                    "newYearsDay": "Jour de l’An",
+                    "motheringSunday": "Mothering Sunday",
+                    "goodFriday": "Vendredi Saint",
+                    "mayDayBankHoliday": "May Day Bank Holiday",
+                    "springBankHoliday": "Spring Bank Holiday",
+                    "summerBankHoliday": "Summer Bank Holiday",
+                    "christmasDay": "Noël",
+                    "secondChristmasDay": "Saint-Étienne",
+                    "substituteHoliday:secondChristmasDay": "Saint-Étienne observed"
+                },
+                "nl_BE": {
+                    "newYearsDay": "Nieuwjaar",
+                    "motheringSunday": "Mothering Sunday",
+                    "goodFriday": "Goede Vrijdag",
+                    "mayDayBankHoliday": "May Day Bank Holiday",
+                    "springBankHoliday": "Spring Bank Holiday",
+                    "summerBankHoliday": "Summer Bank Holiday",
+                    "christmasDay": "Kerstmis",
+                    "secondChristmasDay": "tweede kerstdag",
+                    "substituteHoliday:secondChristmasDay": "tweede kerstdag observed"
+                }
+            }
+        },
+        {
+            "id": "translations-fallback-resolution",
+            "kind": "fallback_resolution",
+            "be_national_default_nl_be": "Nationale feestdag",
+            "be_national_empty_array": "Nationale feestdag",
+            "be_national_explicit_fr_be": "Fête nationale",
+            "be_national_explicit_list_fallback": "Nationalfeiertag",
+            "be_national_key_pseudo_locale": "nationalDay",
+            "us_sub_default": "Independence Day observed",
+            "us_sub_fr": "substituteHoliday:independenceDay",
+            "us_sub_nl": "substituteHoliday:independenceDay",
+            "us_sub_unknown_explicit": "substituteHoliday:independenceDay",
+            "custom_sub_override_en": "Custom Observed",
+            "custom_sub_override_fr": "Custom Observed"
+        }
+    ]
+}

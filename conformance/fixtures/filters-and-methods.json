@@ -1,0 +1,2558 @@
+{
+    "cases": [
+        {
+            "id": "filter-be-2026",
+            "kind": "filters",
+            "provider": "Belgium",
+            "year": 2026,
+            "total_count": 12,
+            "holiday_names": [
+                "newYearsDay",
+                "easter",
+                "easterMonday",
+                "internationalWorkersDay",
+                "ascensionDay",
+                "pentecost",
+                "pentecostMonday",
+                "nationalDay",
+                "assumptionOfMary",
+                "allSaintsDay",
+                "armisticeDay",
+                "christmasDay"
+            ],
+            "holiday_dates": {
+                "newYearsDay": "2026-01-01",
+                "easter": "2026-04-05",
+                "easterMonday": "2026-04-06",
+                "internationalWorkersDay": "2026-05-01",
+                "ascensionDay": "2026-05-14",
+                "pentecost": "2026-05-24",
+                "pentecostMonday": "2026-05-25",
+                "nationalDay": "2026-07-21",
+                "assumptionOfMary": "2026-08-15",
+                "allSaintsDay": "2026-11-01",
+                "armisticeDay": "2026-11-11",
+                "christmasDay": "2026-12-25"
+            },
+            "official": {
+                "count": 10,
+                "holidays": [
+                    [
+                        "newYearsDay",
+                        "2026-01-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "easterMonday",
+                        "2026-04-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "internationalWorkersDay",
+                        "2026-05-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "ascensionDay",
+                        "2026-05-14",
+                        "official",
+                        null
+                    ],
+                    [
+                        "pentecostMonday",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "nationalDay",
+                        "2026-07-21",
+                        "official",
+                        null
+                    ],
+                    [
+                        "assumptionOfMary",
+                        "2026-08-15",
+                        "official",
+                        null
+                    ],
+                    [
+                        "allSaintsDay",
+                        "2026-11-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "armisticeDay",
+                        "2026-11-11",
+                        "official",
+                        null
+                    ],
+                    [
+                        "christmasDay",
+                        "2026-12-25",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "observed": {
+                "count": 2,
+                "holidays": [
+                    [
+                        "easter",
+                        "2026-04-05",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "pentecost",
+                        "2026-05-24",
+                        "observance",
+                        null
+                    ]
+                ]
+            },
+            "seasonal": {
+                "count": 0,
+                "holidays": []
+            },
+            "bank": {
+                "count": 0,
+                "holidays": []
+            },
+            "other": {
+                "count": 0,
+                "holidays": []
+            },
+            "between_start": "2026-04-05",
+            "between_end": "2026-05-25",
+            "between_inclusive": {
+                "count": 6,
+                "holidays": [
+                    [
+                        "easter",
+                        "2026-04-05",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "easterMonday",
+                        "2026-04-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "internationalWorkersDay",
+                        "2026-05-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "ascensionDay",
+                        "2026-05-14",
+                        "official",
+                        null
+                    ],
+                    [
+                        "pentecost",
+                        "2026-05-24",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "pentecostMonday",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "between_exclusive": {
+                "count": 4,
+                "holidays": [
+                    [
+                        "easterMonday",
+                        "2026-04-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "internationalWorkersDay",
+                        "2026-05-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "ascensionDay",
+                        "2026-05-14",
+                        "official",
+                        null
+                    ],
+                    [
+                        "pentecost",
+                        "2026-05-24",
+                        "observance",
+                        null
+                    ]
+                ]
+            },
+            "on_date": "2026-07-21",
+            "on": {
+                "count": 1,
+                "holidays": [
+                    [
+                        "nationalDay",
+                        "2026-07-21",
+                        "official",
+                        null
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "filter-nl-2026",
+            "kind": "filters",
+            "provider": "Netherlands",
+            "year": 2026,
+            "total_count": 28,
+            "holiday_names": [
+                "newYearsDay",
+                "dayAfterNewYearsDay",
+                "epiphany",
+                "valentinesDay",
+                "carnivalDay",
+                "secondCarnivalDay",
+                "thirdCarnivalDay",
+                "ashWednesday",
+                "goodFriday",
+                "easter",
+                "easterMonday",
+                "kingsDay",
+                "internationalWorkersDay",
+                "commemorationDay",
+                "liberationDay",
+                "mothersDay",
+                "ascensionDay",
+                "dayAfterAscensionDay",
+                "pentecost",
+                "pentecostMonday",
+                "fathersDay",
+                "princesDay",
+                "worldAnimalDay",
+                "halloween",
+                "stMartinsDay",
+                "stNicholasDay",
+                "christmasDay",
+                "secondChristmasDay"
+            ],
+            "holiday_dates": {
+                "newYearsDay": "2026-01-01",
+                "dayAfterNewYearsDay": "2026-01-02",
+                "epiphany": "2026-01-06",
+                "valentinesDay": "2026-02-14",
+                "carnivalDay": "2026-02-15",
+                "secondCarnivalDay": "2026-02-16",
+                "thirdCarnivalDay": "2026-02-17",
+                "ashWednesday": "2026-02-18",
+                "goodFriday": "2026-04-03",
+                "easter": "2026-04-05",
+                "easterMonday": "2026-04-06",
+                "kingsDay": "2026-04-27",
+                "internationalWorkersDay": "2026-05-01",
+                "commemorationDay": "2026-05-04",
+                "liberationDay": "2026-05-05",
+                "mothersDay": "2026-05-10",
+                "ascensionDay": "2026-05-14",
+                "dayAfterAscensionDay": "2026-05-15",
+                "pentecost": "2026-05-24",
+                "pentecostMonday": "2026-05-25",
+                "fathersDay": "2026-06-21",
+                "princesDay": "2026-09-15",
+                "worldAnimalDay": "2026-10-04",
+                "halloween": "2026-10-31",
+                "stMartinsDay": "2026-11-11",
+                "stNicholasDay": "2026-12-05",
+                "christmasDay": "2026-12-25",
+                "secondChristmasDay": "2026-12-26"
+            },
+            "official": {
+                "count": 9,
+                "holidays": [
+                    [
+                        "newYearsDay",
+                        "2026-01-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "easter",
+                        "2026-04-05",
+                        "official",
+                        null
+                    ],
+                    [
+                        "easterMonday",
+                        "2026-04-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "kingsDay",
+                        "2026-04-27",
+                        "official",
+                        null
+                    ],
+                    [
+                        "ascensionDay",
+                        "2026-05-14",
+                        "official",
+                        null
+                    ],
+                    [
+                        "pentecost",
+                        "2026-05-24",
+                        "official",
+                        null
+                    ],
+                    [
+                        "pentecostMonday",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "christmasDay",
+                        "2026-12-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "secondChristmasDay",
+                        "2026-12-26",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "observed": {
+                "count": 10,
+                "holidays": [
+                    [
+                        "carnivalDay",
+                        "2026-02-15",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "secondCarnivalDay",
+                        "2026-02-16",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "thirdCarnivalDay",
+                        "2026-02-17",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "ashWednesday",
+                        "2026-02-18",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "goodFriday",
+                        "2026-04-03",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "commemorationDay",
+                        "2026-05-04",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "liberationDay",
+                        "2026-05-05",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "halloween",
+                        "2026-10-31",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "stMartinsDay",
+                        "2026-11-11",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "stNicholasDay",
+                        "2026-12-05",
+                        "observance",
+                        null
+                    ]
+                ]
+            },
+            "seasonal": {
+                "count": 0,
+                "holidays": []
+            },
+            "bank": {
+                "count": 0,
+                "holidays": []
+            },
+            "other": {
+                "count": 9,
+                "holidays": [
+                    [
+                        "dayAfterNewYearsDay",
+                        "2026-01-02",
+                        "other",
+                        null
+                    ],
+                    [
+                        "epiphany",
+                        "2026-01-06",
+                        "other",
+                        null
+                    ],
+                    [
+                        "valentinesDay",
+                        "2026-02-14",
+                        "other",
+                        null
+                    ],
+                    [
+                        "internationalWorkersDay",
+                        "2026-05-01",
+                        "other",
+                        null
+                    ],
+                    [
+                        "mothersDay",
+                        "2026-05-10",
+                        "other",
+                        null
+                    ],
+                    [
+                        "dayAfterAscensionDay",
+                        "2026-05-15",
+                        "other",
+                        null
+                    ],
+                    [
+                        "fathersDay",
+                        "2026-06-21",
+                        "other",
+                        null
+                    ],
+                    [
+                        "princesDay",
+                        "2026-09-15",
+                        "other",
+                        null
+                    ],
+                    [
+                        "worldAnimalDay",
+                        "2026-10-04",
+                        "other",
+                        null
+                    ]
+                ]
+            },
+            "between_start": "2026-04-01",
+            "between_end": "2026-05-31",
+            "between_inclusive": {
+                "count": 12,
+                "holidays": [
+                    [
+                        "goodFriday",
+                        "2026-04-03",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "easter",
+                        "2026-04-05",
+                        "official",
+                        null
+                    ],
+                    [
+                        "easterMonday",
+                        "2026-04-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "kingsDay",
+                        "2026-04-27",
+                        "official",
+                        null
+                    ],
+                    [
+                        "internationalWorkersDay",
+                        "2026-05-01",
+                        "other",
+                        null
+                    ],
+                    [
+                        "commemorationDay",
+                        "2026-05-04",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "liberationDay",
+                        "2026-05-05",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "mothersDay",
+                        "2026-05-10",
+                        "other",
+                        null
+                    ],
+                    [
+                        "ascensionDay",
+                        "2026-05-14",
+                        "official",
+                        null
+                    ],
+                    [
+                        "dayAfterAscensionDay",
+                        "2026-05-15",
+                        "other",
+                        null
+                    ],
+                    [
+                        "pentecost",
+                        "2026-05-24",
+                        "official",
+                        null
+                    ],
+                    [
+                        "pentecostMonday",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "between_exclusive": {
+                "count": 12,
+                "holidays": [
+                    [
+                        "goodFriday",
+                        "2026-04-03",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "easter",
+                        "2026-04-05",
+                        "official",
+                        null
+                    ],
+                    [
+                        "easterMonday",
+                        "2026-04-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "kingsDay",
+                        "2026-04-27",
+                        "official",
+                        null
+                    ],
+                    [
+                        "internationalWorkersDay",
+                        "2026-05-01",
+                        "other",
+                        null
+                    ],
+                    [
+                        "commemorationDay",
+                        "2026-05-04",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "liberationDay",
+                        "2026-05-05",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "mothersDay",
+                        "2026-05-10",
+                        "other",
+                        null
+                    ],
+                    [
+                        "ascensionDay",
+                        "2026-05-14",
+                        "official",
+                        null
+                    ],
+                    [
+                        "dayAfterAscensionDay",
+                        "2026-05-15",
+                        "other",
+                        null
+                    ],
+                    [
+                        "pentecost",
+                        "2026-05-24",
+                        "official",
+                        null
+                    ],
+                    [
+                        "pentecostMonday",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "on_date": "2026-04-27",
+            "on": {
+                "count": 1,
+                "holidays": [
+                    [
+                        "kingsDay",
+                        "2026-04-27",
+                        "official",
+                        null
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "filter-us-2026",
+            "kind": "filters",
+            "provider": "USA",
+            "year": 2026,
+            "total_count": 11,
+            "holiday_names": [
+                "newYearsDay",
+                "martinLutherKingDay",
+                "washingtonsBirthday",
+                "memorialDay",
+                "juneteenth",
+                "substituteHoliday:independenceDay",
+                "independenceDay",
+                "labourDay",
+                "columbusDay",
+                "veteransDay",
+                "thanksgivingDay",
+                "christmasDay"
+            ],
+            "holiday_dates": {
+                "newYearsDay": "2026-01-01",
+                "martinLutherKingDay": "2026-01-19",
+                "washingtonsBirthday": "2026-02-16",
+                "memorialDay": "2026-05-25",
+                "juneteenth": "2026-06-19",
+                "substituteHoliday:independenceDay": "2026-07-03",
+                "independenceDay": "2026-07-04",
+                "labourDay": "2026-09-07",
+                "columbusDay": "2026-10-12",
+                "veteransDay": "2026-11-11",
+                "thanksgivingDay": "2026-11-26",
+                "christmasDay": "2026-12-25"
+            },
+            "official": {
+                "count": 11,
+                "holidays": [
+                    [
+                        "newYearsDay",
+                        "2026-01-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "martinLutherKingDay",
+                        "2026-01-19",
+                        "official",
+                        null
+                    ],
+                    [
+                        "washingtonsBirthday",
+                        "2026-02-16",
+                        "official",
+                        null
+                    ],
+                    [
+                        "memorialDay",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "juneteenth",
+                        "2026-06-19",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:independenceDay",
+                        "2026-07-03",
+                        "official",
+                        "independenceDay"
+                    ],
+                    [
+                        "independenceDay",
+                        "2026-07-04",
+                        "official",
+                        null
+                    ],
+                    [
+                        "labourDay",
+                        "2026-09-07",
+                        "official",
+                        null
+                    ],
+                    [
+                        "columbusDay",
+                        "2026-10-12",
+                        "official",
+                        null
+                    ],
+                    [
+                        "veteransDay",
+                        "2026-11-11",
+                        "official",
+                        null
+                    ],
+                    [
+                        "thanksgivingDay",
+                        "2026-11-26",
+                        "official",
+                        null
+                    ],
+                    [
+                        "christmasDay",
+                        "2026-12-25",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "observed": {
+                "count": 0,
+                "holidays": []
+            },
+            "seasonal": {
+                "count": 0,
+                "holidays": []
+            },
+            "bank": {
+                "count": 0,
+                "holidays": []
+            },
+            "other": {
+                "count": 0,
+                "holidays": []
+            },
+            "between_start": "2026-07-03",
+            "between_end": "2026-07-04",
+            "between_inclusive": {
+                "count": 1,
+                "holidays": [
+                    [
+                        "substituteHoliday:independenceDay",
+                        "2026-07-03",
+                        "official",
+                        "independenceDay"
+                    ],
+                    [
+                        "independenceDay",
+                        "2026-07-04",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "between_exclusive": {
+                "count": 0,
+                "holidays": []
+            },
+            "on_date": "2026-07-03",
+            "on": {
+                "count": 1,
+                "holidays": [
+                    [
+                        "substituteHoliday:independenceDay",
+                        "2026-07-03",
+                        "official",
+                        "independenceDay"
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "filter-gb-2026",
+            "kind": "filters",
+            "provider": "UnitedKingdom",
+            "year": 2026,
+            "total_count": 8,
+            "holiday_names": [
+                "newYearsDay",
+                "motheringSunday",
+                "goodFriday",
+                "mayDayBankHoliday",
+                "springBankHoliday",
+                "summerBankHoliday",
+                "christmasDay",
+                "secondChristmasDay",
+                "substituteHoliday:secondChristmasDay"
+            ],
+            "holiday_dates": {
+                "newYearsDay": "2026-01-01",
+                "motheringSunday": "2026-03-15",
+                "goodFriday": "2026-04-03",
+                "mayDayBankHoliday": "2026-05-04",
+                "springBankHoliday": "2026-05-25",
+                "summerBankHoliday": "2026-08-31",
+                "christmasDay": "2026-12-25",
+                "secondChristmasDay": "2026-12-26",
+                "substituteHoliday:secondChristmasDay": "2026-12-28"
+            },
+            "official": {
+                "count": 2,
+                "holidays": [
+                    [
+                        "goodFriday",
+                        "2026-04-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "christmasDay",
+                        "2026-12-25",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "observed": {
+                "count": 0,
+                "holidays": []
+            },
+            "seasonal": {
+                "count": 0,
+                "holidays": []
+            },
+            "bank": {
+                "count": 5,
+                "holidays": [
+                    [
+                        "newYearsDay",
+                        "2026-01-01",
+                        "bank",
+                        null
+                    ],
+                    [
+                        "mayDayBankHoliday",
+                        "2026-05-04",
+                        "bank",
+                        null
+                    ],
+                    [
+                        "springBankHoliday",
+                        "2026-05-25",
+                        "bank",
+                        null
+                    ],
+                    [
+                        "summerBankHoliday",
+                        "2026-08-31",
+                        "bank",
+                        null
+                    ],
+                    [
+                        "secondChristmasDay",
+                        "2026-12-26",
+                        "bank",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:secondChristmasDay",
+                        "2026-12-28",
+                        "bank",
+                        "secondChristmasDay"
+                    ]
+                ]
+            },
+            "other": {
+                "count": 1,
+                "holidays": [
+                    [
+                        "motheringSunday",
+                        "2026-03-15",
+                        "other",
+                        null
+                    ]
+                ]
+            },
+            "between_start": "2026-12-25",
+            "between_end": "2026-12-31",
+            "between_inclusive": {
+                "count": 2,
+                "holidays": [
+                    [
+                        "christmasDay",
+                        "2026-12-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "secondChristmasDay",
+                        "2026-12-26",
+                        "bank",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:secondChristmasDay",
+                        "2026-12-28",
+                        "bank",
+                        "secondChristmasDay"
+                    ]
+                ]
+            },
+            "between_exclusive": {
+                "count": 1,
+                "holidays": [
+                    [
+                        "secondChristmasDay",
+                        "2026-12-26",
+                        "bank",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:secondChristmasDay",
+                        "2026-12-28",
+                        "bank",
+                        "secondChristmasDay"
+                    ]
+                ]
+            },
+            "on_date": "2026-12-28",
+            "on": {
+                "count": 1,
+                "holidays": [
+                    [
+                        "substituteHoliday:secondChristmasDay",
+                        "2026-12-28",
+                        "bank",
+                        "secondChristmasDay"
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "filter-jp-2026",
+            "kind": "filters",
+            "provider": "Japan",
+            "year": 2026,
+            "total_count": 17,
+            "holiday_names": [
+                "newYearsDay",
+                "comingOfAgeDay",
+                "nationalFoundationDay",
+                "emperorsBirthday",
+                "vernalEquinoxDay",
+                "showaDay",
+                "constitutionMemorialDay",
+                "greeneryDay",
+                "childrensDay",
+                "substituteHoliday:constitutionMemorialDay",
+                "marineDay",
+                "mountainDay",
+                "respectfortheAgedDay",
+                "bridgeDay1",
+                "autumnalEquinoxDay",
+                "sportsDay",
+                "cultureDay",
+                "laborThanksgivingDay"
+            ],
+            "holiday_dates": {
+                "newYearsDay": "2026-01-01",
+                "comingOfAgeDay": "2026-01-12",
+                "nationalFoundationDay": "2026-02-11",
+                "emperorsBirthday": "2026-02-23",
+                "vernalEquinoxDay": "2026-03-20",
+                "showaDay": "2026-04-29",
+                "constitutionMemorialDay": "2026-05-03",
+                "greeneryDay": "2026-05-04",
+                "childrensDay": "2026-05-05",
+                "substituteHoliday:constitutionMemorialDay": "2026-05-06",
+                "marineDay": "2026-07-20",
+                "mountainDay": "2026-08-11",
+                "respectfortheAgedDay": "2026-09-21",
+                "bridgeDay1": "2026-09-22",
+                "autumnalEquinoxDay": "2026-09-23",
+                "sportsDay": "2026-10-12",
+                "cultureDay": "2026-11-03",
+                "laborThanksgivingDay": "2026-11-23"
+            },
+            "official": {
+                "count": 17,
+                "holidays": [
+                    [
+                        "newYearsDay",
+                        "2026-01-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "comingOfAgeDay",
+                        "2026-01-12",
+                        "official",
+                        null
+                    ],
+                    [
+                        "nationalFoundationDay",
+                        "2026-02-11",
+                        "official",
+                        null
+                    ],
+                    [
+                        "emperorsBirthday",
+                        "2026-02-23",
+                        "official",
+                        null
+                    ],
+                    [
+                        "vernalEquinoxDay",
+                        "2026-03-20",
+                        "official",
+                        null
+                    ],
+                    [
+                        "showaDay",
+                        "2026-04-29",
+                        "official",
+                        null
+                    ],
+                    [
+                        "constitutionMemorialDay",
+                        "2026-05-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "greeneryDay",
+                        "2026-05-04",
+                        "official",
+                        null
+                    ],
+                    [
+                        "childrensDay",
+                        "2026-05-05",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:constitutionMemorialDay",
+                        "2026-05-06",
+                        "official",
+                        "constitutionMemorialDay"
+                    ],
+                    [
+                        "marineDay",
+                        "2026-07-20",
+                        "official",
+                        null
+                    ],
+                    [
+                        "mountainDay",
+                        "2026-08-11",
+                        "official",
+                        null
+                    ],
+                    [
+                        "respectfortheAgedDay",
+                        "2026-09-21",
+                        "official",
+                        null
+                    ],
+                    [
+                        "bridgeDay1",
+                        "2026-09-22",
+                        "official",
+                        null
+                    ],
+                    [
+                        "autumnalEquinoxDay",
+                        "2026-09-23",
+                        "official",
+                        null
+                    ],
+                    [
+                        "sportsDay",
+                        "2026-10-12",
+                        "official",
+                        null
+                    ],
+                    [
+                        "cultureDay",
+                        "2026-11-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "laborThanksgivingDay",
+                        "2026-11-23",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "observed": {
+                "count": 0,
+                "holidays": []
+            },
+            "seasonal": {
+                "count": 0,
+                "holidays": []
+            },
+            "bank": {
+                "count": 0,
+                "holidays": []
+            },
+            "other": {
+                "count": 0,
+                "holidays": []
+            },
+            "between_start": "2026-04-29",
+            "between_end": "2026-05-06",
+            "between_inclusive": {
+                "count": 4,
+                "holidays": [
+                    [
+                        "showaDay",
+                        "2026-04-29",
+                        "official",
+                        null
+                    ],
+                    [
+                        "constitutionMemorialDay",
+                        "2026-05-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "greeneryDay",
+                        "2026-05-04",
+                        "official",
+                        null
+                    ],
+                    [
+                        "childrensDay",
+                        "2026-05-05",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:constitutionMemorialDay",
+                        "2026-05-06",
+                        "official",
+                        "constitutionMemorialDay"
+                    ]
+                ]
+            },
+            "between_exclusive": {
+                "count": 3,
+                "holidays": [
+                    [
+                        "constitutionMemorialDay",
+                        "2026-05-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "greeneryDay",
+                        "2026-05-04",
+                        "official",
+                        null
+                    ],
+                    [
+                        "childrensDay",
+                        "2026-05-05",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "on_date": "2026-05-06",
+            "on": {
+                "count": 1,
+                "holidays": [
+                    [
+                        "substituteHoliday:constitutionMemorialDay",
+                        "2026-05-06",
+                        "official",
+                        "constitutionMemorialDay"
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "filter-kr-2026",
+            "kind": "filters",
+            "provider": "SouthKorea",
+            "year": 2026,
+            "total_count": 17,
+            "holiday_names": [
+                "newYearsDay",
+                "dayBeforeSeollal",
+                "seollal",
+                "dayAfterSeollal",
+                "independenceMovementDay",
+                "substituteHoliday:independenceMovementDay",
+                "labourDay",
+                "childrensDay",
+                "buddhasBirthday",
+                "substituteHoliday:buddhasBirthday",
+                "memorialDay",
+                "constitutionDay",
+                "liberationDay",
+                "substituteHoliday:liberationDay",
+                "dayBeforeChuseok",
+                "chuseok",
+                "dayAfterChuseok",
+                "nationalFoundationDay",
+                "substituteHoliday:nationalFoundationDay",
+                "hangulDay",
+                "christmasDay"
+            ],
+            "holiday_dates": {
+                "newYearsDay": "2026-01-01",
+                "dayBeforeSeollal": "2026-02-16",
+                "seollal": "2026-02-17",
+                "dayAfterSeollal": "2026-02-18",
+                "independenceMovementDay": "2026-03-01",
+                "substituteHoliday:independenceMovementDay": "2026-03-02",
+                "labourDay": "2026-05-01",
+                "childrensDay": "2026-05-05",
+                "buddhasBirthday": "2026-05-24",
+                "substituteHoliday:buddhasBirthday": "2026-05-25",
+                "memorialDay": "2026-06-06",
+                "constitutionDay": "2026-07-17",
+                "liberationDay": "2026-08-15",
+                "substituteHoliday:liberationDay": "2026-08-17",
+                "dayBeforeChuseok": "2026-09-24",
+                "chuseok": "2026-09-25",
+                "dayAfterChuseok": "2026-09-26",
+                "nationalFoundationDay": "2026-10-03",
+                "substituteHoliday:nationalFoundationDay": "2026-10-05",
+                "hangulDay": "2026-10-09",
+                "christmasDay": "2026-12-25"
+            },
+            "official": {
+                "count": 17,
+                "holidays": [
+                    [
+                        "newYearsDay",
+                        "2026-01-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "dayBeforeSeollal",
+                        "2026-02-16",
+                        "official",
+                        null
+                    ],
+                    [
+                        "seollal",
+                        "2026-02-17",
+                        "official",
+                        null
+                    ],
+                    [
+                        "dayAfterSeollal",
+                        "2026-02-18",
+                        "official",
+                        null
+                    ],
+                    [
+                        "independenceMovementDay",
+                        "2026-03-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:independenceMovementDay",
+                        "2026-03-02",
+                        "official",
+                        "independenceMovementDay"
+                    ],
+                    [
+                        "labourDay",
+                        "2026-05-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "childrensDay",
+                        "2026-05-05",
+                        "official",
+                        null
+                    ],
+                    [
+                        "buddhasBirthday",
+                        "2026-05-24",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:buddhasBirthday",
+                        "2026-05-25",
+                        "official",
+                        "buddhasBirthday"
+                    ],
+                    [
+                        "memorialDay",
+                        "2026-06-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "constitutionDay",
+                        "2026-07-17",
+                        "official",
+                        null
+                    ],
+                    [
+                        "liberationDay",
+                        "2026-08-15",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:liberationDay",
+                        "2026-08-17",
+                        "official",
+                        "liberationDay"
+                    ],
+                    [
+                        "dayBeforeChuseok",
+                        "2026-09-24",
+                        "official",
+                        null
+                    ],
+                    [
+                        "chuseok",
+                        "2026-09-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "dayAfterChuseok",
+                        "2026-09-26",
+                        "official",
+                        null
+                    ],
+                    [
+                        "nationalFoundationDay",
+                        "2026-10-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:nationalFoundationDay",
+                        "2026-10-05",
+                        "official",
+                        "nationalFoundationDay"
+                    ],
+                    [
+                        "hangulDay",
+                        "2026-10-09",
+                        "official",
+                        null
+                    ],
+                    [
+                        "christmasDay",
+                        "2026-12-25",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "observed": {
+                "count": 0,
+                "holidays": []
+            },
+            "seasonal": {
+                "count": 0,
+                "holidays": []
+            },
+            "bank": {
+                "count": 0,
+                "holidays": []
+            },
+            "other": {
+                "count": 0,
+                "holidays": []
+            },
+            "between_start": "2026-02-15",
+            "between_end": "2026-03-05",
+            "between_inclusive": {
+                "count": 4,
+                "holidays": [
+                    [
+                        "dayBeforeSeollal",
+                        "2026-02-16",
+                        "official",
+                        null
+                    ],
+                    [
+                        "seollal",
+                        "2026-02-17",
+                        "official",
+                        null
+                    ],
+                    [
+                        "dayAfterSeollal",
+                        "2026-02-18",
+                        "official",
+                        null
+                    ],
+                    [
+                        "independenceMovementDay",
+                        "2026-03-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:independenceMovementDay",
+                        "2026-03-02",
+                        "official",
+                        "independenceMovementDay"
+                    ]
+                ]
+            },
+            "between_exclusive": {
+                "count": 4,
+                "holidays": [
+                    [
+                        "dayBeforeSeollal",
+                        "2026-02-16",
+                        "official",
+                        null
+                    ],
+                    [
+                        "seollal",
+                        "2026-02-17",
+                        "official",
+                        null
+                    ],
+                    [
+                        "dayAfterSeollal",
+                        "2026-02-18",
+                        "official",
+                        null
+                    ],
+                    [
+                        "independenceMovementDay",
+                        "2026-03-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:independenceMovementDay",
+                        "2026-03-02",
+                        "official",
+                        "independenceMovementDay"
+                    ]
+                ]
+            },
+            "on_date": "2026-03-02",
+            "on": {
+                "count": 1,
+                "holidays": [
+                    [
+                        "substituteHoliday:independenceMovementDay",
+                        "2026-03-02",
+                        "official",
+                        "independenceMovementDay"
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "filter-de-by-2026",
+            "kind": "filters",
+            "provider": "Germany/Bavaria",
+            "year": 2026,
+            "total_count": 15,
+            "holiday_names": [
+                "newYearsDay",
+                "epiphany",
+                "goodFriday",
+                "easterMonday",
+                "internationalWorkersDay",
+                "ascensionDay",
+                "pentecost",
+                "pentecostMonday",
+                "corpusChristi",
+                "assumptionOfMary",
+                "germanUnityDay",
+                "allSaintsDay",
+                "christmasDay",
+                "secondChristmasDay",
+                "newYearsEve"
+            ],
+            "holiday_dates": {
+                "newYearsDay": "2026-01-01",
+                "epiphany": "2026-01-06",
+                "goodFriday": "2026-04-03",
+                "easterMonday": "2026-04-06",
+                "internationalWorkersDay": "2026-05-01",
+                "ascensionDay": "2026-05-14",
+                "pentecost": "2026-05-24",
+                "pentecostMonday": "2026-05-25",
+                "corpusChristi": "2026-06-04",
+                "assumptionOfMary": "2026-08-15",
+                "germanUnityDay": "2026-10-03",
+                "allSaintsDay": "2026-11-01",
+                "christmasDay": "2026-12-25",
+                "secondChristmasDay": "2026-12-26",
+                "newYearsEve": "2026-12-31"
+            },
+            "official": {
+                "count": 12,
+                "holidays": [
+                    [
+                        "newYearsDay",
+                        "2026-01-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "epiphany",
+                        "2026-01-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "goodFriday",
+                        "2026-04-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "easterMonday",
+                        "2026-04-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "internationalWorkersDay",
+                        "2026-05-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "ascensionDay",
+                        "2026-05-14",
+                        "official",
+                        null
+                    ],
+                    [
+                        "pentecostMonday",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "corpusChristi",
+                        "2026-06-04",
+                        "official",
+                        null
+                    ],
+                    [
+                        "germanUnityDay",
+                        "2026-10-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "allSaintsDay",
+                        "2026-11-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "christmasDay",
+                        "2026-12-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "secondChristmasDay",
+                        "2026-12-26",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "observed": {
+                "count": 0,
+                "holidays": []
+            },
+            "seasonal": {
+                "count": 0,
+                "holidays": []
+            },
+            "bank": {
+                "count": 0,
+                "holidays": []
+            },
+            "other": {
+                "count": 3,
+                "holidays": [
+                    [
+                        "pentecost",
+                        "2026-05-24",
+                        "other",
+                        null
+                    ],
+                    [
+                        "assumptionOfMary",
+                        "2026-08-15",
+                        "other",
+                        null
+                    ],
+                    [
+                        "newYearsEve",
+                        "2026-12-31",
+                        "other",
+                        null
+                    ]
+                ]
+            },
+            "between_start": "2026-01-01",
+            "between_end": "2026-06-30",
+            "between_inclusive": {
+                "count": 9,
+                "holidays": [
+                    [
+                        "newYearsDay",
+                        "2026-01-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "epiphany",
+                        "2026-01-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "goodFriday",
+                        "2026-04-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "easterMonday",
+                        "2026-04-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "internationalWorkersDay",
+                        "2026-05-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "ascensionDay",
+                        "2026-05-14",
+                        "official",
+                        null
+                    ],
+                    [
+                        "pentecost",
+                        "2026-05-24",
+                        "other",
+                        null
+                    ],
+                    [
+                        "pentecostMonday",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "corpusChristi",
+                        "2026-06-04",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "between_exclusive": {
+                "count": 8,
+                "holidays": [
+                    [
+                        "epiphany",
+                        "2026-01-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "goodFriday",
+                        "2026-04-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "easterMonday",
+                        "2026-04-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "internationalWorkersDay",
+                        "2026-05-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "ascensionDay",
+                        "2026-05-14",
+                        "official",
+                        null
+                    ],
+                    [
+                        "pentecost",
+                        "2026-05-24",
+                        "other",
+                        null
+                    ],
+                    [
+                        "pentecostMonday",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "corpusChristi",
+                        "2026-06-04",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "on_date": "2026-01-06",
+            "on": {
+                "count": 1,
+                "holidays": [
+                    [
+                        "epiphany",
+                        "2026-01-06",
+                        "official",
+                        null
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "filter-be-2026-empty-on",
+            "kind": "filters",
+            "provider": "Belgium",
+            "year": 2026,
+            "total_count": 12,
+            "holiday_names": [
+                "newYearsDay",
+                "easter",
+                "easterMonday",
+                "internationalWorkersDay",
+                "ascensionDay",
+                "pentecost",
+                "pentecostMonday",
+                "nationalDay",
+                "assumptionOfMary",
+                "allSaintsDay",
+                "armisticeDay",
+                "christmasDay"
+            ],
+            "holiday_dates": {
+                "newYearsDay": "2026-01-01",
+                "easter": "2026-04-05",
+                "easterMonday": "2026-04-06",
+                "internationalWorkersDay": "2026-05-01",
+                "ascensionDay": "2026-05-14",
+                "pentecost": "2026-05-24",
+                "pentecostMonday": "2026-05-25",
+                "nationalDay": "2026-07-21",
+                "assumptionOfMary": "2026-08-15",
+                "allSaintsDay": "2026-11-01",
+                "armisticeDay": "2026-11-11",
+                "christmasDay": "2026-12-25"
+            },
+            "official": {
+                "count": 10,
+                "holidays": [
+                    [
+                        "newYearsDay",
+                        "2026-01-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "easterMonday",
+                        "2026-04-06",
+                        "official",
+                        null
+                    ],
+                    [
+                        "internationalWorkersDay",
+                        "2026-05-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "ascensionDay",
+                        "2026-05-14",
+                        "official",
+                        null
+                    ],
+                    [
+                        "pentecostMonday",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "nationalDay",
+                        "2026-07-21",
+                        "official",
+                        null
+                    ],
+                    [
+                        "assumptionOfMary",
+                        "2026-08-15",
+                        "official",
+                        null
+                    ],
+                    [
+                        "allSaintsDay",
+                        "2026-11-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "armisticeDay",
+                        "2026-11-11",
+                        "official",
+                        null
+                    ],
+                    [
+                        "christmasDay",
+                        "2026-12-25",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "observed": {
+                "count": 2,
+                "holidays": [
+                    [
+                        "easter",
+                        "2026-04-05",
+                        "observance",
+                        null
+                    ],
+                    [
+                        "pentecost",
+                        "2026-05-24",
+                        "observance",
+                        null
+                    ]
+                ]
+            },
+            "seasonal": {
+                "count": 0,
+                "holidays": []
+            },
+            "bank": {
+                "count": 0,
+                "holidays": []
+            },
+            "other": {
+                "count": 0,
+                "holidays": []
+            },
+            "between_start": "2026-02-01",
+            "between_end": "2026-02-28",
+            "between_inclusive": {
+                "count": 0,
+                "holidays": []
+            },
+            "between_exclusive": {
+                "count": 0,
+                "holidays": []
+            },
+            "on_date": "2026-02-10",
+            "on": {
+                "count": 0,
+                "holidays": []
+            }
+        },
+        {
+            "id": "filter-us-nyse-2026",
+            "kind": "filters",
+            "provider": "USA/NYSE",
+            "year": 2026,
+            "total_count": 10,
+            "holiday_names": [
+                "newYearsDay",
+                "martinLutherKingDay",
+                "washingtonsBirthday",
+                "goodFriday",
+                "memorialDay",
+                "juneteenth",
+                "substituteHoliday:independenceDay",
+                "independenceDay",
+                "labourDay",
+                "thanksgivingDay",
+                "christmasDay"
+            ],
+            "holiday_dates": {
+                "newYearsDay": "2026-01-01",
+                "martinLutherKingDay": "2026-01-19",
+                "washingtonsBirthday": "2026-02-16",
+                "goodFriday": "2026-04-03",
+                "memorialDay": "2026-05-25",
+                "juneteenth": "2026-06-19",
+                "substituteHoliday:independenceDay": "2026-07-03",
+                "independenceDay": "2026-07-04",
+                "labourDay": "2026-09-07",
+                "thanksgivingDay": "2026-11-26",
+                "christmasDay": "2026-12-25"
+            },
+            "official": {
+                "count": 10,
+                "holidays": [
+                    [
+                        "newYearsDay",
+                        "2026-01-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "martinLutherKingDay",
+                        "2026-01-19",
+                        "official",
+                        null
+                    ],
+                    [
+                        "washingtonsBirthday",
+                        "2026-02-16",
+                        "official",
+                        null
+                    ],
+                    [
+                        "goodFriday",
+                        "2026-04-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "memorialDay",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "juneteenth",
+                        "2026-06-19",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:independenceDay",
+                        "2026-07-03",
+                        "official",
+                        "independenceDay"
+                    ],
+                    [
+                        "independenceDay",
+                        "2026-07-04",
+                        "official",
+                        null
+                    ],
+                    [
+                        "labourDay",
+                        "2026-09-07",
+                        "official",
+                        null
+                    ],
+                    [
+                        "thanksgivingDay",
+                        "2026-11-26",
+                        "official",
+                        null
+                    ],
+                    [
+                        "christmasDay",
+                        "2026-12-25",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "observed": {
+                "count": 0,
+                "holidays": []
+            },
+            "seasonal": {
+                "count": 0,
+                "holidays": []
+            },
+            "bank": {
+                "count": 0,
+                "holidays": []
+            },
+            "other": {
+                "count": 0,
+                "holidays": []
+            },
+            "between_start": "2026-01-01",
+            "between_end": "2026-12-31",
+            "between_inclusive": {
+                "count": 10,
+                "holidays": [
+                    [
+                        "newYearsDay",
+                        "2026-01-01",
+                        "official",
+                        null
+                    ],
+                    [
+                        "martinLutherKingDay",
+                        "2026-01-19",
+                        "official",
+                        null
+                    ],
+                    [
+                        "washingtonsBirthday",
+                        "2026-02-16",
+                        "official",
+                        null
+                    ],
+                    [
+                        "goodFriday",
+                        "2026-04-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "memorialDay",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "juneteenth",
+                        "2026-06-19",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:independenceDay",
+                        "2026-07-03",
+                        "official",
+                        "independenceDay"
+                    ],
+                    [
+                        "independenceDay",
+                        "2026-07-04",
+                        "official",
+                        null
+                    ],
+                    [
+                        "labourDay",
+                        "2026-09-07",
+                        "official",
+                        null
+                    ],
+                    [
+                        "thanksgivingDay",
+                        "2026-11-26",
+                        "official",
+                        null
+                    ],
+                    [
+                        "christmasDay",
+                        "2026-12-25",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "between_exclusive": {
+                "count": 9,
+                "holidays": [
+                    [
+                        "martinLutherKingDay",
+                        "2026-01-19",
+                        "official",
+                        null
+                    ],
+                    [
+                        "washingtonsBirthday",
+                        "2026-02-16",
+                        "official",
+                        null
+                    ],
+                    [
+                        "goodFriday",
+                        "2026-04-03",
+                        "official",
+                        null
+                    ],
+                    [
+                        "memorialDay",
+                        "2026-05-25",
+                        "official",
+                        null
+                    ],
+                    [
+                        "juneteenth",
+                        "2026-06-19",
+                        "official",
+                        null
+                    ],
+                    [
+                        "substituteHoliday:independenceDay",
+                        "2026-07-03",
+                        "official",
+                        "independenceDay"
+                    ],
+                    [
+                        "independenceDay",
+                        "2026-07-04",
+                        "official",
+                        null
+                    ],
+                    [
+                        "labourDay",
+                        "2026-09-07",
+                        "official",
+                        null
+                    ],
+                    [
+                        "thanksgivingDay",
+                        "2026-11-26",
+                        "official",
+                        null
+                    ],
+                    [
+                        "christmasDay",
+                        "2026-12-25",
+                        "official",
+                        null
+                    ]
+                ]
+            },
+            "on_date": "2026-04-03",
+            "on": {
+                "count": 1,
+                "holidays": [
+                    [
+                        "goodFriday",
+                        "2026-04-03",
+                        "official",
+                        null
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "wd-be-next-new-year-2026",
+            "kind": "working_day",
+            "provider": "Belgium",
+            "direction": "next",
+            "start": "2025-12-31",
+            "days": 1,
+            "result": "2026-01-02"
+        },
+        {
+            "id": "wd-be-next-new-year-3",
+            "kind": "working_day",
+            "provider": "Belgium",
+            "direction": "next",
+            "start": "2025-12-31",
+            "days": 3,
+            "result": "2026-01-06"
+        },
+        {
+            "id": "wd-be-prev-new-year-2026",
+            "kind": "working_day",
+            "provider": "Belgium",
+            "direction": "prev",
+            "start": "2026-01-02",
+            "days": 1,
+            "result": "2025-12-31"
+        },
+        {
+            "id": "wd-be-prev-easter-monday-2026",
+            "kind": "working_day",
+            "provider": "Belgium",
+            "direction": "prev",
+            "start": "2026-04-07",
+            "days": 1,
+            "result": "2026-04-03"
+        },
+        {
+            "id": "wd-be-next-easter-2026",
+            "kind": "working_day",
+            "provider": "Belgium",
+            "direction": "next",
+            "start": "2026-04-03",
+            "days": 1,
+            "result": "2026-04-07"
+        },
+        {
+            "id": "wd-be-next-zero-days",
+            "kind": "working_day",
+            "provider": "Belgium",
+            "direction": "next",
+            "start": "2026-07-21",
+            "days": 0,
+            "result": "2026-07-21"
+        },
+        {
+            "id": "wd-be-prev-zero-days",
+            "kind": "working_day",
+            "provider": "Belgium",
+            "direction": "prev",
+            "start": "2026-07-21",
+            "days": 0,
+            "result": "2026-07-21"
+        },
+        {
+            "id": "wd-be-leap-year-2024",
+            "kind": "working_day",
+            "provider": "Belgium",
+            "direction": "next",
+            "start": "2024-02-28",
+            "days": 2,
+            "result": "2024-03-01"
+        },
+        {
+            "id": "wd-be-non-leap-2025",
+            "kind": "working_day",
+            "provider": "Belgium",
+            "direction": "next",
+            "start": "2025-02-28",
+            "days": 1,
+            "result": "2025-03-03"
+        },
+        {
+            "id": "wd-us-substitute-july4-2026",
+            "kind": "working_day",
+            "provider": "USA",
+            "direction": "next",
+            "start": "2026-07-02",
+            "days": 1,
+            "result": "2026-07-06"
+        },
+        {
+            "id": "wd-us-prev-substitute-july4-2026",
+            "kind": "working_day",
+            "provider": "USA",
+            "direction": "prev",
+            "start": "2026-07-06",
+            "days": 1,
+            "result": "2026-07-02"
+        },
+        {
+            "id": "wd-us-year-cross-10",
+            "kind": "working_day",
+            "provider": "USA",
+            "direction": "next",
+            "start": "2025-12-24",
+            "days": 10,
+            "result": "2026-01-09"
+        },
+        {
+            "id": "wd-jp-golden-week-2026",
+            "kind": "working_day",
+            "provider": "Japan",
+            "direction": "next",
+            "start": "2026-05-01",
+            "days": 1,
+            "result": "2026-05-07"
+        },
+        {
+            "id": "wd-ir-friday-weekend-2026",
+            "kind": "working_day",
+            "provider": "Iran",
+            "direction": "next",
+            "start": "2026-03-19",
+            "days": 2,
+            "result": "2026-03-26"
+        },
+        {
+            "id": "wd-ir-prev-nowruz-2026",
+            "kind": "working_day",
+            "provider": "Iran",
+            "direction": "prev",
+            "start": "2026-03-25",
+            "days": 1,
+            "result": "2026-03-19"
+        },
+        {
+            "id": "day-queries-belgium-2026",
+            "kind": "day_queries",
+            "provider": "Belgium",
+            "year": 2026,
+            "results": {
+                "2026-01-01": {
+                    "is_holiday": true,
+                    "is_weekend": false,
+                    "is_working_day": false
+                },
+                "2026-01-02": {
+                    "is_holiday": false,
+                    "is_weekend": false,
+                    "is_working_day": true
+                },
+                "2026-01-03": {
+                    "is_holiday": false,
+                    "is_weekend": true,
+                    "is_working_day": false
+                },
+                "2026-01-04": {
+                    "is_holiday": false,
+                    "is_weekend": true,
+                    "is_working_day": false
+                },
+                "2026-07-21": {
+                    "is_holiday": true,
+                    "is_weekend": false,
+                    "is_working_day": false
+                },
+                "2026-07-22": {
+                    "is_holiday": false,
+                    "is_weekend": false,
+                    "is_working_day": true
+                }
+            }
+        },
+        {
+            "id": "day-queries-iran-2026",
+            "kind": "day_queries",
+            "provider": "Iran",
+            "year": 2026,
+            "results": {
+                "2026-03-19": {
+                    "is_holiday": false,
+                    "is_weekend": false,
+                    "is_working_day": true
+                },
+                "2026-03-20": {
+                    "is_holiday": true,
+                    "is_weekend": true,
+                    "is_working_day": false
+                },
+                "2026-03-21": {
+                    "is_holiday": true,
+                    "is_weekend": false,
+                    "is_working_day": false
+                },
+                "2026-03-22": {
+                    "is_holiday": true,
+                    "is_weekend": false,
+                    "is_working_day": false
+                },
+                "2026-03-25": {
+                    "is_holiday": false,
+                    "is_weekend": false,
+                    "is_working_day": true
+                },
+                "2026-03-26": {
+                    "is_holiday": false,
+                    "is_weekend": false,
+                    "is_working_day": true
+                },
+                "2026-03-27": {
+                    "is_holiday": false,
+                    "is_weekend": true,
+                    "is_working_day": false
+                },
+                "2026-03-28": {
+                    "is_holiday": false,
+                    "is_weekend": false,
+                    "is_working_day": true
+                }
+            }
+        },
+        {
+            "id": "day-queries-weekend-data-table",
+            "kind": "weekend_data",
+            "table": {
+                "AE": [
+                    5,
+                    6
+                ],
+                "AF": [
+                    4,
+                    5
+                ],
+                "BH": [
+                    5,
+                    6
+                ],
+                "DZ": [
+                    5,
+                    6
+                ],
+                "EG": [
+                    5,
+                    6
+                ],
+                "IL": [
+                    5,
+                    6
+                ],
+                "IN": [
+                    0
+                ],
+                "IQ": [
+                    5,
+                    6
+                ],
+                "IR": [
+                    5
+                ],
+                "JO": [
+                    5,
+                    6
+                ],
+                "KW": [
+                    5,
+                    6
+                ],
+                "LY": [
+                    5,
+                    6
+                ],
+                "MA": [
+                    5,
+                    6
+                ],
+                "OM": [
+                    5,
+                    6
+                ],
+                "QA": [
+                    5,
+                    6
+                ],
+                "SA": [
+                    5,
+                    6
+                ],
+                "SD": [
+                    5,
+                    6
+                ],
+                "SY": [
+                    5,
+                    6
+                ],
+                "TN": [
+                    5,
+                    6
+                ],
+                "YE": [
+                    5,
+                    6
+                ]
+            }
+        },
+        {
+            "id": "methods-belgium-2026",
+            "kind": "provider_methods",
+            "provider": "Belgium",
+            "year": 2026,
+            "when_is": {
+                "newYearsDay": "2026-01-01",
+                "easter": "2026-04-05",
+                "nationalDay": "2026-07-21"
+            },
+            "what_weekday_is": {
+                "newYearsDay": 4,
+                "easter": 0,
+                "nationalDay": 2
+            },
+            "next_easter": "2027-03-28",
+            "previous_easter": "2025-04-20",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Public_holidays_in_Belgium"
+            ]
+        },
+        {
+            "id": "methods-mutate-belgium-2026",
+            "kind": "mutate",
+            "provider": "Belgium",
+            "year": 2026,
+            "removed": "nationalDay",
+            "added": {
+                "key": "customCompanyDay",
+                "date": "2026-06-15",
+                "type": "other"
+            },
+            "count": 12,
+            "holiday_names": [
+                "newYearsDay",
+                "easter",
+                "easterMonday",
+                "internationalWorkersDay",
+                "ascensionDay",
+                "pentecost",
+                "pentecostMonday",
+                "customCompanyDay",
+                "assumptionOfMary",
+                "allSaintsDay",
+                "armisticeDay",
+                "christmasDay"
+            ],
+            "holiday_dates": {
+                "newYearsDay": "2026-01-01",
+                "easter": "2026-04-05",
+                "easterMonday": "2026-04-06",
+                "internationalWorkersDay": "2026-05-01",
+                "ascensionDay": "2026-05-14",
+                "pentecost": "2026-05-24",
+                "pentecostMonday": "2026-05-25",
+                "customCompanyDay": "2026-06-15",
+                "assumptionOfMary": "2026-08-15",
+                "allSaintsDay": "2026-11-01",
+                "armisticeDay": "2026-11-11",
+                "christmasDay": "2026-12-25"
+            }
+        }
+    ]
+}

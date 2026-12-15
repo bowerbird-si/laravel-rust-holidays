@@ -5,14 +5,14 @@ schema = 1
 [upstream]
 package = "azuyalabs/yasumi"
 version = "2.13.0"
-commit = "d2fa2136388e068b9501fb0a55ffcb11293af468"     # the full commit SHA of that release
+commit = "d2fa2136388e068b9501fb0a55ffcb11293af468"
 license = "MIT"
 url = "https://github.com/azuyalabs/yasumi"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
 "azuyalabs/yasumi" = "2.13.0"
@@ -23,19 +23,525 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 268
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-15
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# ---------------------------------------------------------------------------
+# Factory (Yasumi)
+# ---------------------------------------------------------------------------
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of azuyalabs/yasumi"
+id = "factory.create"
+upstream = "Yasumi::create($class, $year = null, $locale = 'en_US')"
 status = "planned"
 core = true
+
+[[ability]]
+id = "factory.create_by_iso3166_2"
+upstream = "Yasumi::createByISO3166_2($isoCode, $year = null, $locale = 'en_US')"
+status = "planned"
+core = true
+
+[[ability]]
+id = "factory.get_providers"
+upstream = "Yasumi::getProviders() (all 159 ISO 3166-2 provider mappings)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "factory.get_available_locales"
+upstream = "Yasumi::getAvailableLocales() (all 747 supported locales)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "factory.year_bounds"
+upstream = "Yasumi::YEAR_LOWER_BOUND (1000) / YEAR_UPPER_BOUND (9999) and InvalidYearException"
+status = "planned"
+core = true
+
+[[ability]]
+id = "factory.errors"
+upstream = "ProviderNotFoundException and UnknownLocaleException"
+status = "planned"
+core = true
+
+[[ability]]
+id = "factory.next_working_day"
+upstream = "Yasumi::nextWorkingDay($class, $startDate, $workingDays = 1)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "factory.prev_working_day"
+upstream = "Yasumi::prevWorkingDay($class, $startDate, $workingDays = 1)"
+status = "planned"
+core = true
+
+# ---------------------------------------------------------------------------
+# Holiday, SubstituteHoliday and Translations
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "holiday.types"
+upstream = "Holiday::TYPE_OFFICIAL, TYPE_OBSERVANCE, TYPE_SEASON, TYPE_BANK, TYPE_OTHER"
+status = "planned"
+core = true
+
+[[ability]]
+id = "holiday.properties"
+upstream = "Holiday::getKey(), getType(), __toString() (Y-m-d), blank-key validation"
+status = "planned"
+core = true
+
+[[ability]]
+id = "holiday.get_name"
+upstream = "Holiday::getName($locales) with locale parent expansion, fallback and MissingTranslationException"
+status = "planned"
+core = true
+
+[[ability]]
+id = "holiday.substitute"
+upstream = "SubstituteHoliday (substituteHoliday:<key>, getSubstitutedHoliday, same-date rejection, {0} observed)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "holiday.translations"
+upstream = "Translations (addTranslation, getTranslation, getTranslations, mergeGlobalTranslations, 97 global files)"
+status = "planned"
+core = true
+
+# ---------------------------------------------------------------------------
+# Provider methods (ProviderInterface / AbstractProvider)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "provider.get_holidays"
+upstream = "getHolidays(), getHoliday($key), getHolidayNames(), getHolidayDates(), chronological sort"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.count"
+upstream = "count() deduplicating SubstituteHoliday against its substituted holiday"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.day_queries"
+upstream = "isHoliday($date), isWeekendDay($date) with WEEKEND_DATA, isWorkingDay($date)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.when_and_weekday"
+upstream = "whenIs($key), whatWeekDayIs($key), HolidayNotFoundException and blank-key validation"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.next_and_previous"
+upstream = "next($key), previous($key), getYear(), getSources()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.mutate"
+upstream = "addHoliday($holiday), removeHoliday($key)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.between_and_on"
+upstream = "between($startDate, $endDate, $equals = true) and on($date)"
+status = "planned"
+core = true
+
+# ---------------------------------------------------------------------------
+# Filters (Yasumi\Filters\*)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "filter.official"
+upstream = "OfficialHolidaysFilter and count()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "filter.observed"
+upstream = "ObservedHolidaysFilter and count()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "filter.seasonal"
+upstream = "SeasonalHolidaysFilter and count()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "filter.bank"
+upstream = "BankHolidaysFilter and count()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "filter.other"
+upstream = "OtherHolidaysFilter and count()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "filter.between"
+upstream = "BetweenFilter (inclusive and exclusive bounds) and count()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "filter.on"
+upstream = "OnFilter and count()"
+status = "planned"
+core = true
+
+# ---------------------------------------------------------------------------
+# Movable feasts & calendar helpers
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "calendar.christian_easter"
+upstream = "ChristianHolidays::calculateEaster() (Gregorian & Julian <= 1752) and derived Western Christian feasts"
+status = "planned"
+core = true
+
+[[ability]]
+id = "calendar.orthodox_easter"
+upstream = "ChristianHolidays::calculateOrthodoxEaster() (Meeus Julian + Gregorian century shift)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "calendar.common_holidays"
+upstream = "CommonHolidays fixed, weekday, and summerTime/winterTime DST transition helpers"
+status = "planned"
+core = true
+
+[[ability]]
+id = "calendar.equinox_and_lunar"
+upstream = "Japan equinox polynomial (1900-2150), SouthKorea KASI lunar table (1949-2050), NewZealand Matariki table (2022-2052)"
+status = "planned"
+core = true
+
+# ---------------------------------------------------------------------------
+# Country and sub-region providers (all 160 providers across 51 countries)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "provider.andorra"
+upstream = "Yasumi\\Provider\\Andorra (AD)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.argentina"
+upstream = "Yasumi\\Provider\\Argentina (AR)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.australia"
+upstream = "Yasumi\\Provider\\Australia and all 17 state/regional sub-providers (AU, AU-*)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.austria"
+upstream = "Yasumi\\Provider\\Austria and all 9 state sub-providers (AT, AT-1..AT-9)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.belgium"
+upstream = "Yasumi\\Provider\\Belgium (BE)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.bosnia"
+upstream = "Yasumi\\Provider\\Bosnia (BA)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.brazil"
+upstream = "Yasumi\\Provider\\Brazil (BR)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.bulgaria"
+upstream = "Yasumi\\Provider\\Bulgaria (BG)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.canada"
+upstream = "Yasumi\\Provider\\Canada and all 13 provincial/territorial sub-providers (CA, CA-*)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.colombia"
+upstream = "Yasumi\\Provider\\Colombia (CO)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.croatia"
+upstream = "Yasumi\\Provider\\Croatia (HR)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.czech_republic"
+upstream = "Yasumi\\Provider\\CzechRepublic and Czechia alias (CZ)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.denmark"
+upstream = "Yasumi\\Provider\\Denmark (DK)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.ecuador"
+upstream = "Yasumi\\Provider\\Ecuador (EC)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.estonia"
+upstream = "Yasumi\\Provider\\Estonia (EE)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.finland"
+upstream = "Yasumi\\Provider\\Finland (FI)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.france"
+upstream = "Yasumi\\Provider\\France and 3 Alsace-Moselle sub-providers (FR, FR-57, FR-67, FR-68)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.georgia"
+upstream = "Yasumi\\Provider\\Georgia (GE)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.germany"
+upstream = "Yasumi\\Provider\\Germany and all 16 state sub-providers (DE, DE-*)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.greece"
+upstream = "Yasumi\\Provider\\Greece (GR)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.hungary"
+upstream = "Yasumi\\Provider\\Hungary (HU)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.iran"
+upstream = "Yasumi\\Provider\\Iran (IR)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.ireland"
+upstream = "Yasumi\\Provider\\Ireland (IE)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.italy"
+upstream = "Yasumi\\Provider\\Italy (IT)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.japan"
+upstream = "Yasumi\\Provider\\Japan (JP)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.kenya"
+upstream = "Yasumi\\Provider\\Kenya (KE)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.latvia"
+upstream = "Yasumi\\Provider\\Latvia (LV)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.lithuania"
+upstream = "Yasumi\\Provider\\Lithuania (LT)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.luxembourg"
+upstream = "Yasumi\\Provider\\Luxembourg (LU)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.mexico"
+upstream = "Yasumi\\Provider\\Mexico (MX)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.netherlands"
+upstream = "Yasumi\\Provider\\Netherlands (NL)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.new_zealand"
+upstream = "Yasumi\\Provider\\NewZealand (NZ)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.norway"
+upstream = "Yasumi\\Provider\\Norway (NO)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.poland"
+upstream = "Yasumi\\Provider\\Poland (PL)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.portugal"
+upstream = "Yasumi\\Provider\\Portugal (PT)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.romania"
+upstream = "Yasumi\\Provider\\Romania (RO)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.russia"
+upstream = "Yasumi\\Provider\\Russia (RU)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.san_marino"
+upstream = "Yasumi\\Provider\\SanMarino (SM)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.slovakia"
+upstream = "Yasumi\\Provider\\Slovakia (SK)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.slovenia"
+upstream = "Yasumi\\Provider\\Slovenia (SI)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.south_africa"
+upstream = "Yasumi\\Provider\\SouthAfrica (ZA)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.south_korea"
+upstream = "Yasumi\\Provider\\SouthKorea (KR)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.spain"
+upstream = "Yasumi\\Provider\\Spain and all 19 autonomous community sub-providers (ES, ES-*)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.sweden"
+upstream = "Yasumi\\Provider\\Sweden (SE)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.switzerland"
+upstream = "Yasumi\\Provider\\Switzerland and all 26 canton sub-providers (CH, CH-*)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.turkey"
+upstream = "Yasumi\\Provider\\Turkey (TR)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.ukraine"
+upstream = "Yasumi\\Provider\\Ukraine (UA)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.united_kingdom"
+upstream = "Yasumi\\Provider\\UnitedKingdom and 4 constituent nations (GB, GB-ENG, GB-NIR, GB-SCT, GB-WLS)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.usa"
+upstream = "Yasumi\\Provider\\USA and USA/NYSE (US, US-NYSE)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.uzbekistan"
+upstream = "Yasumi\\Provider\\Uzbekistan (UZ)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.venezuela"
+upstream = "Yasumi\\Provider\\Venezuela (VE)"
+status = "planned"
+core = false

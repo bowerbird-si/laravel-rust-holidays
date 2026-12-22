@@ -1,7 +1,7 @@
 # laravel-rust-holidays
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-holidays/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-holidays/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-holidays?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-holidays) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-holidays?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-holidays) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20269%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-holidays/blob/main/crates/laravel-rust-holidays/src/lib.rs)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-holidays/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-holidays/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-holidays?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-holidays) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-holidays?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-holidays) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20269%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-holidays/blob/main/crates/laravel-rust-holidays/src/lib.rs) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Rust port of [`azuyalabs/yasumi`](https://github.com/azuyalabs/yasumi): public holidays and working-day calculations for countries and sub-regions.
@@ -12,7 +12,7 @@ It produces the same holiday calendars, filters, working-day traversals, and tra
 
 ```toml
 [dependencies]
-laravel-rust-holidays = "0.2"
+laravel-rust-holidays = "0.3"
 ```
 
 ```rust
@@ -79,7 +79,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-holidays/blob/main/
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-holidays` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-holidays` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 | `laravel-rust-holidays-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 

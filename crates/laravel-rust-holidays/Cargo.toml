@@ -24,9 +24,9 @@ oxblade = ["dep:oxblade", "dep:oxblade-laravel"]
 [dependencies]
 jiff.workspace = true
 laravel-rust.workspace = true
-laravel-rust-holidays-core = { version = "0.2.0", path = "../laravel-rust-holidays-core" }
-oxblade = { version = "0.7", optional = true }
-oxblade-laravel = { version = "0.7", optional = true }
+laravel-rust-holidays-core = { version = "0.3.0", path = "../laravel-rust-holidays-core" }
+oxblade = { version = "0.8", optional = true }
+oxblade-laravel = { version = "0.8", optional = true }
 
 [dev-dependencies]
 # 1.0.157 is the first version without RUSTSEC-2026-0649 and RUSTSEC-2026-0650.

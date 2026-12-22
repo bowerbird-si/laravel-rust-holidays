@@ -1,6 +1,6 @@
 tagline = "Rust port of azuyalabs/yasumi: public holidays, movable feasts, filters, and working-day calculations."
 lead = "Calculates public holidays for all 160 country and sub-region providers from azuyalabs/yasumi 2.13.0 using DST-free civil dates, bundled translations across 745 locales, composable filters, working-day traversal, Laravel validation rules, and Oxblade helpers. Verified against 269 PHP 8.5 fixtures."
-install = "cargo add laravel-rust-holidays@0.1"
+install = "cargo add laravel-rust-holidays@0.3"
 
 [[feature]]
 title = "All 160 Yasumi providers"

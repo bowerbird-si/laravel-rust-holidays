@@ -5,7 +5,7 @@ Install `laravel-rust-holidays` or the framework-free `laravel-rust-holidays-cor
 ## Prerequisites
 
 - Rust 1.99 or newer (edition 2024).
-- `laravel-rust` 0.4 if you use the adapter crate (`laravel-rust-holidays`).
+- `laravel-rust` 0.5 if you use the adapter crate (`laravel-rust-holidays`).
 
 ## Install
 
@@ -13,21 +13,21 @@ Add the Laravel adapter crate:
 
 ```toml
 [dependencies]
-laravel-rust-holidays = "0.2"
+laravel-rust-holidays = "0.3"
 ```
 
 Enable optional features as needed:
 
 ```toml
 [dependencies]
-laravel-rust-holidays = { version = "0.2", features = ["oxblade", "serde"] }
+laravel-rust-holidays = { version = "0.3", features = ["oxblade", "serde"] }
 ```
 
 If your binary or library does not use Laravel for Rust, depend on the framework-free core crate directly:
 
 ```toml
 [dependencies]
-laravel-rust-holidays-core = "0.2"
+laravel-rust-holidays-core = "0.3"
 ```
 
 ## Minimal runnable example

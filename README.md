@@ -12,7 +12,7 @@ It produces the same holiday calendars, filters, working-day traversals, and tra
 
 ```toml
 [dependencies]
-laravel-rust-holidays = "0.3"
+laravel-rust-holidays = "0.4"
 ```
 
 ```rust
@@ -79,7 +79,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-holidays/blob/main/
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-holidays` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
+| `laravel-rust-holidays` | `laravel-rust` 0.7 | 0.7.0 | 0.7.0 | 1.99 |
 | `laravel-rust-holidays-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
